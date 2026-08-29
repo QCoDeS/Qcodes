@@ -490,7 +490,7 @@ def test_unregister_parameter(DAC: DummyInstrument, DMM: DummyInstrument) -> Non
     not_parameters = [DAC, DMM, 0.0, 1]
     for notparam in not_parameters:
         with pytest.raises(ValueError):
-            meas.unregister_parameter(notparam)  # pyright: ignore[reportArgumentType]
+            meas.unregister_parameter(notparam)  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
 
     # unregistering something not registered should silently "succeed"
     meas.unregister_parameter("totes_not_registered")
