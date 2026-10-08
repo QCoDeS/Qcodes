@@ -28,6 +28,7 @@ from qcodes.instrument import (
     find_or_create_instrument,
 )
 from qcodes.instrument import instrument as instrument_module
+from qcodes.instrument import instrument_base as instrument_base_module
 from qcodes.instrument_drivers.mock_instruments import (
     DummyBase,
     DummyChannelInstrument,
@@ -37,8 +38,8 @@ from qcodes.instrument_drivers.mock_instruments import (
     MockParabola,
 )
 from qcodes.metadatable import Metadatable
-from qcodes.parameters import Function, Parameter
-from qcodes.utils import strip_attrs
+from qcodes.parameters import Function, ManualParameter, Parameter
+from qcodes.utils import QCoDeSDeprecationWarning, strip_attrs
 
 if TYPE_CHECKING:
     from abc import ABCMeta
@@ -223,11 +224,29 @@ def test_parameter_property(testdummy: DummyInstrument) -> None:
     # since this is added dynamically we cannot know the type statically
     assert_type(testdummy.dac1, Any)
     # this is an assigned attribute so we know it statically
-    assert_type(testdummy.fixed_parameter, Parameter)
+    assert_type(testdummy.fixed_parameter, Parameter[Any, Any])
 
     assert testdummy.fixed_parameter.get() == 5
     testdummy.fixed_parameter.set(10)
     assert testdummy.fixed_parameter.get() == 10
+
+
+def test_add_parameter_return_type(testdummy: DummyInstrument) -> None:
+    default_param = testdummy.add_parameter("default_param", get_cmd=None)
+    assert_type(default_param, Parameter[Any, Any])
+    assert type(default_param) is Parameter
+
+    manual_param = testdummy.add_parameter(
+        "manual_param", parameter_class=ManualParameter
+    )
+    assert_type(manual_param, ManualParameter)
+    assert isinstance(manual_param, ManualParameter)
+
+
+def test_tparameter_deprecated() -> None:
+    with pytest.warns(QCoDeSDeprecationWarning, match="TParameter"):
+        tparameter = instrument_base_module.TParameter  # pyright: ignore[reportAttributeAccessIssue]
+    assert tparameter.__name__ == "TParameter"
 
 
 def test_attr_access_channels(testdummychannelinstr: DummyChannelInstrument) -> None:
