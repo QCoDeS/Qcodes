@@ -334,7 +334,7 @@ def test_measurement_mode_to_enum_value(smu: KeysightB1517A) -> None:
 def test_measurement_mode_to_int_value(smu: KeysightB1517A) -> None:
     mainframe = smu.parent
     assert isinstance(mainframe, MagicMock)
-    smu.measurement_mode(10)  # pyright: ignore[reportArgumentType]
+    smu.measurement_mode(10)  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
     mainframe.write.assert_called_once_with("MM 10,1")
 
     new_mode = smu.measurement_mode()
