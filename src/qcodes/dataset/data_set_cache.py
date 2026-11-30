@@ -437,6 +437,10 @@ def _append_rows(
     Returns None if ``np.append`` would change the dtype or the shape after the
     first axis, or for arrays of objects; these are left to ``np.append``.
     ``new_values`` and arrays not allocated here are never written to.
+
+    Raises the ValueError of the assignment if ``new_values`` cannot be cast to
+    the dtype of ``existing_values``, as for bytes that are not ASCII appended to
+    an array of str. ``existing_values`` is unchanged then.
     """
     if (
         existing_values.ndim == 0
@@ -479,7 +483,11 @@ def _insert_into_data_dict(
         return existing_values, write_status
 
     if shape is None or write_status is None:
-        appended = _append_rows(existing_values, new_values)
+        try:
+            appended = _append_rows(existing_values, new_values)
+        except ValueError:
+            # np.append raises the same error, handled below
+            appended = None
         if appended is not None:
             return appended, None
         try:

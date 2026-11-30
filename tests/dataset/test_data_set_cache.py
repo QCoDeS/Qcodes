@@ -10,7 +10,7 @@ import numpy.typing as npt
 import pytest
 from hypothesis import HealthCheck, given, settings
 
-from qcodes.dataset.data_set_cache import _append_rows
+from qcodes.dataset.data_set_cache import _append_rows, _insert_into_data_dict
 from qcodes.dataset.data_set_protocol import DataSetType
 from qcodes.dataset.descriptions.detect_shapes import detect_shape_of_measurement
 from qcodes.dataset.measurements import Measurement
@@ -1241,6 +1241,37 @@ def test_append_rows_extends_a_shared_array_only_once() -> None:
     np.testing.assert_array_equal(first, [[0, 0], [1, 1], [5, 5]])
     np.testing.assert_array_equal(second, [[0, 0], [1, 1], [7, 7]])
     np.testing.assert_array_equal(shared, [[0, 0], [1, 1]])
+
+
+@pytest.mark.parametrize("tracked", [False, True], ids=["new_buffer", "in_place"])
+def test_insert_into_data_dict_falls_back_where_the_append_into_a_buffer_fails(
+    tracked: bool,
+) -> None:
+    # bytes that are not ASCII pass the dtype check of _append_rows for an array
+    # of str, but raise UnicodeDecodeError when written into its buffer; as with
+    # np.append, the result is an array of objects
+    if tracked:
+        existing = _append_rows(np.array(["a"]), np.array(["b"]))
+        assert existing is not None
+    else:
+        existing = np.array(["a", "b"])
+    new_values = np.array([b"\xff"])
+    data, write_status = _insert_into_data_dict(existing, new_values, None, None)
+    assert write_status is None
+    assert data.dtype == object
+    assert len(data) == 3
+    for row, expected in zip(data, (["a"], ["b"], [b"\xff"])):
+        np.testing.assert_array_equal(row, expected)
+    np.testing.assert_array_equal(existing, ["a", "b"])
+
+
+def test_insert_into_data_dict_appends_ascii_bytes_to_str_into_a_buffer() -> None:
+    existing = np.array(["a", "b"])
+    new_values = np.array([b"c"])
+    data, _ = _insert_into_data_dict(existing, new_values, None, None)
+    assert data.dtype == np.dtype("<U1")
+    np.testing.assert_array_equal(data, np.append(existing, new_values, axis=0))
+    assert isinstance(data.base, np.ndarray)
 
 
 def _array_param_used_in_tree(measurement: Measurement) -> bool:
