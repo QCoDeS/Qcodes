@@ -1,0 +1,2 @@
+A parameter with a ``val_mapping`` and no ``get_cmd`` now returns ``None`` when read before its
+first set, instead of raising ``TypeError``.
