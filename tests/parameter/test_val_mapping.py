@@ -155,3 +155,21 @@ def test_val_mapping_on_instrument(dummyinst: DummyInstrument) -> None:
     assert dummyinst.myparameter() == "A"
     assert dummyinst.myparameter() == "A"
     assert dummyinst.myparameter.raw_value == 0
+
+
+def test_val_mapping_get_before_set() -> None:
+    mem = ParameterMemory()
+
+    p = Parameter("p", set_cmd=mem.set, val_mapping={"A": 1, "B": 2})
+
+    # set-only, not set yet: the empty cache
+    assert p.cache.raw_value is None
+    assert p() is None
+
+    p("B")
+    assert mem.get() == 2
+    assert p() == "B"
+
+    # a mapping of None still applies
+    q = Parameter("q", set_cmd=mem.set, val_mapping={"unknown": None, "A": 1})
+    assert q() == "unknown"
