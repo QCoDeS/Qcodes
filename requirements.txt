@@ -94,7 +94,7 @@ h5py==3.16.0
     #   hickle
     #   qcodes
     #   qcodes-loop
-hickle==5.0.3
+hickle==5.0.4
     # via qcodes-loop
 hypothesis==6.170.16
     # via qcodes (pyproject.toml)
