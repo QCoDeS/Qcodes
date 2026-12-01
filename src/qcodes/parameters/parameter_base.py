@@ -977,7 +977,8 @@ class ParameterBase(
         if self.inverse_val_mapping is not None:
             if value in self.inverse_val_mapping:
                 value = self.inverse_val_mapping[value]
-            else:
+            elif value is not None:
+                # an empty cache (None) is returned as it is
                 try:
                     value = self.inverse_val_mapping[int(value)]  # type: ignore[call-overload]
                 except (ValueError, KeyError):
