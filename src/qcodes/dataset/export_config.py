@@ -59,7 +59,7 @@ def set_data_export_path(export_path: str | Path) -> None:
     if isinstance(export_path, str):
         export_path = Path(export_path)
     export_path.mkdir(exist_ok=True)
-    qcodes.config[DATASET_CONFIG_SECTION][EXPORT_AUTOMATIC] = str(export_path)
+    qcodes.config[DATASET_CONFIG_SECTION][EXPORT_PATH] = str(export_path)
 
 
 def get_data_export_type(
