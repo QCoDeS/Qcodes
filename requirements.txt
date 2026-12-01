@@ -233,7 +233,7 @@ opentelemetry-api==1.45.2
     # via
     #   qcodes (pyproject.toml)
     #   qcodes
-packaging==26.3
+packaging==26.4
     # via
     #   qcodes (pyproject.toml)
     #   dask
