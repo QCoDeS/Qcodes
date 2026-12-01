@@ -59,7 +59,7 @@ coverage==7.17.5
     #   pytest-cov
 cycler==0.12.1
     # via matplotlib
-dask==2026.8.0
+dask==2026.11.0
     # via
     #   qcodes (pyproject.toml)
     #   qcodes
