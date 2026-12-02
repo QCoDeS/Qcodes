@@ -12,4 +12,6 @@ Parameters of the Keysight 344xxA DMMs and 33XXX waveform generators that can al
 SCPI keywords such as ``"MIN"``, ``"MAX"``, ``"DEF"`` or ``"INF"``, e.g.
 ``Keysight344xxASample.timer``, are annotated as ``Parameter[float | str, Self]``. Getting them
 always returns a number, but the cached value is the value that was set until the parameter is
-read again, as now explained in their docstrings.
+read again, as now explained in their docstrings. Type checkers therefore report arithmetic on
+the value, such as ``dmm.sample.timer() + 0.1``; convert it first, e.g.
+``float(dmm.sample.timer()) + 0.1``.
