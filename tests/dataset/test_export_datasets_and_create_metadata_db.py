@@ -16,7 +16,7 @@ from qcodes.dataset import (
 from qcodes.dataset.data_set import DataSet
 from qcodes.dataset.descriptions.dependencies import InterDependencies_
 from qcodes.dataset.descriptions.param_spec import ParamSpec
-from qcodes.dataset.export_config import get_data_export_path
+from qcodes.dataset.export_config import get_data_export_path, set_data_export_path
 from qcodes.dataset.sqlite.queries import get_runs
 
 if TYPE_CHECKING:
@@ -260,6 +260,38 @@ def test_export_datasets_default_export_path(
         source_db_path=source_db_path,
         target_db_path=target_db_path,
         # export_path=None  # Use default
+    )
+
+    # Should still work
+    assert isinstance(result, dict)
+    assert run_id in result
+
+    # Check that NetCDF file was created in default location
+    default_export_path = get_data_export_path()
+    netcdf_files = list(default_export_path.glob("*.nc"))
+    assert len(netcdf_files) == 1, f"Expected 1 NetCDF file, found {len(netcdf_files)}"
+
+
+def test_export_datasets_custom_export_path(
+    tmp_path: "Path", simple_dataset: "tuple[Path, int, DataSet]"
+) -> None:
+    """Test that a custom export path is used."""
+    source_db_path, run_id, _ = simple_dataset
+
+    target_db_path = tmp_path / "target.db"
+    export_path = tmp_path / "export_dir"
+    old_export_path = get_data_export_path()
+
+    # Set a new default export path and run the export function without explicit export path
+    set_data_export_path(export_path)
+
+    assert export_path == get_data_export_path()
+    assert export_path != old_export_path
+
+    result = export_datasets_and_create_metadata_db(
+        source_db_path=source_db_path,
+        target_db_path=target_db_path,
+        # export_path=None  # Use custom default
     )
 
     # Should still work
