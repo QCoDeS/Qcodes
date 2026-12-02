@@ -471,3 +471,49 @@ def test_abort(cmu: KeysightB1520A) -> None:
 
     cmu.abort()
     mainframe.write.assert_called_once_with("AB")
+
+
+def test_setup_staircase_cv(cmu: KeysightB1520A) -> None:
+    mainframe = cmu.parent
+    assert isinstance(mainframe, MagicMock)
+    # *LRN? 100 reply after the auto abort has been set
+    mainframe.ask.return_value = "WMDCV1,1;WTDCV0.0,0.0,0.0,0.0,0.0"
+
+    # ints are accepted in place of the enums
+    cmu.setup_staircase_cv(
+        v_start=0,
+        v_end=1,
+        n_steps=11,
+        freq=1e5,
+        ac_rms=0.25,
+        post_sweep_voltage_condition=1,
+        adc_mode=0,
+        imp_model=100,
+        ranging_mode=0,
+        abort_enabled=1,
+        sweep_mode=3,
+    )
+
+    mainframe.write.assert_any_call("FC 3,100000.0")
+    mainframe.write.assert_any_call("ACV 3,0.25")
+    mainframe.write.assert_any_call("WMDCV 1,1")
+    mainframe.write.assert_any_call("IMP 100")
+    mainframe.write.assert_any_call("LMN 1")
+    mainframe.write.assert_any_call("RC 3,0")
+    mainframe.set_measurement_mode.assert_called_once_with(
+        mode=constants.MM.Mode.CV_DC_SWEEP, channels=(constants.ChNr.SLOT_03_CH1,)
+    )
+    root_writes = mainframe.root_instrument.write.call_args_list
+    assert call("ACT 0,5") in root_writes
+    assert root_writes[-1] == call("WDCV 3,3,0,1,11")
+
+    assert cmu.adc_mode.cache() is constants.ACT.Mode.AUTO
+    assert cmu.cv_sweep.sweep_auto_abort.cache() is constants.Abort.DISABLED
+    assert (
+        cmu.cv_sweep.post_sweep_voltage_condition.cache() is constants.WMDCV.Post.START
+    )
+    assert cmu.cv_sweep.sweep_mode.cache() is constants.SweepMode.LINEAR_TWO_WAY
+    assert cmu.impedance_model.cache() is constants.IMP.MeasurementMode.Cp_G
+    assert cmu.ranging_mode.cache() is constants.RangingMode.AUTO
+    assert cmu.measurement_mode.cache() is constants.MM.Mode.CV_DC_SWEEP
+    assert cmu.setup_fnc_already_run

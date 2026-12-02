@@ -573,3 +573,36 @@ def test_get_post_sweep_voltage_cond(smu: KeysightB1517A) -> None:
     mainframe.ask.return_value = "WM2,2;WT1.0,0.0,0.0,0.0,0.0"
     condition = smu.iv_sweep.post_sweep_voltage_condition()
     assert condition == constants.WM.Post.STOP
+
+
+def test_setup_staircase_sweep(smu: KeysightB1517A) -> None:
+    mainframe = smu.parent
+    assert isinstance(mainframe, MagicMock)
+    # *LRN? 33 reply after the auto abort has been set
+    mainframe.ask.return_value = "WM1,1;WT0.0,0.0,0.0,0.0,0.0"
+
+    # ints are accepted in place of the enums
+    smu.setup_staircase_sweep(
+        v_start=0,
+        v_end=1,
+        n_steps=11,
+        post_sweep_voltage_val=1,
+        abort_enabled=1,
+        sweep_mode=3,
+    )
+
+    mainframe.enable_smu_filters.assert_called_once_with(
+        enable_filter=True, channels=[constants.ChNr.SLOT_01_CH1]
+    )
+    mainframe.write.assert_any_call("CMM 1,0")
+    mainframe.write.assert_any_call("RI 1,-15")
+    mainframe.write.assert_any_call("WM 1,1")
+    assert mainframe.write.call_args_list[-1] == call("WV 1,3,0,0,1,11,1e-05")
+    mainframe.clear_timer_count.assert_called_once_with()
+
+    iv_sweep = smu.iv_sweep
+    assert iv_sweep.sweep_auto_abort.cache() is constants.Abort.DISABLED
+    assert iv_sweep.post_sweep_voltage_condition.cache() is constants.WM.Post.START
+    assert iv_sweep.sweep_mode.cache() is constants.SweepMode.LINEAR_TWO_WAY
+    assert iv_sweep.sweep_range.cache() is constants.VOutputRange.AUTO
+    assert smu.setup_fnc_already_run
