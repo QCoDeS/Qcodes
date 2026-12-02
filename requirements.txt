@@ -15,7 +15,7 @@ attrs==26.1.0
     #   referencing
 autodocsumm==0.2.15
     # via qcodes (pyproject.toml)
-babel==2.18.0
+babel==2.19.0
     # via sphinx
 beautifulsoup4==4.15.0
     # via
