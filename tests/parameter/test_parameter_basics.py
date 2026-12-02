@@ -249,9 +249,9 @@ def test_parameter_set_is_typed() -> None:
 
     # ``set`` is type checked in the same way as calling the parameter directly
     with pytest.raises(TypeError, match="is not an int"):
-        p.set("a")  # type: ignore[arg-type]
+        p.set("a")  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
     with pytest.raises(TypeError, match="is not an int"):
-        p("a")  # type: ignore[call-overload]
+        p("a")  # type: ignore[call-overload]  # ty: ignore[invalid-argument-type]
 
 
 def test_parameter_set_extra_kwargs() -> None:
