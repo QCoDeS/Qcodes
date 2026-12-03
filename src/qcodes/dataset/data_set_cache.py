@@ -420,7 +420,9 @@ def _create_new_data_dict(
 # copy all data collected before it. This maps the id of each such buffer to a
 # weak reference to the array last returned for it. Only that array is extended
 # in place; any other array, including another view of the same buffer, is
-# copied. An entry is removed when its buffer is garbage collected.
+# copied. An append takes the entry out of the dict while it writes, so the same
+# array is not extended in place by two threads. An entry is removed when its
+# buffer is garbage collected.
 _buffer_tails: dict[int, weakref.ref[npt.NDArray]] = {}
 
 
@@ -459,13 +461,19 @@ def _append_rows(
     n_existing = existing_values.shape[0]
     n_rows = n_existing + new_values.shape[0]
     buffer = existing_values.base
-    tail = _buffer_tails.get(id(buffer))
+    # The entry is removed here and set again below, so that of two threads
+    # appending to the same array only one receives it and writes into the spare
+    # rows; the other copies.
+    tail = _buffer_tails.pop(id(buffer), None)
     if not (
         isinstance(buffer, np.ndarray)
         and tail is not None
         and tail() is existing_values
         and buffer.shape[0] >= n_rows
     ):
+        if tail is not None:
+            # the entry of another array, or of one without enough spare rows
+            _buffer_tails[id(buffer)] = tail
         buffer = np.empty(
             (n_rows + n_rows // 2, *existing_values.shape[1:]),
             dtype=existing_values.dtype,

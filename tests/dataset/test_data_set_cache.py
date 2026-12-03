@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import threading
+import weakref
 from math import ceil
 from string import ascii_uppercase
 from typing import TYPE_CHECKING, Literal
@@ -1240,6 +1242,49 @@ def test_append_rows_extends_a_shared_array_only_once() -> None:
     assert not np.shares_memory(second, shared)
     np.testing.assert_array_equal(first, [[0, 0], [1, 1], [5, 5]])
     np.testing.assert_array_equal(second, [[0, 0], [1, 1], [7, 7]])
+    np.testing.assert_array_equal(shared, [[0, 0], [1, 1]])
+
+
+def test_append_rows_extends_a_shared_array_in_one_thread_only(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # two caches holding the same array that append from two threads: the first
+    # thread is stopped after it has written its row, before it records the array
+    # it returns; the second must copy instead of writing into the same row
+    first_has_written = threading.Event()
+    second_is_done = threading.Event()
+
+    class _BufferTails(dict[int, weakref.ref[npt.NDArray]]):
+        def __setitem__(self, key: int, value: weakref.ref[npt.NDArray]) -> None:
+            if threading.current_thread().name == "first":
+                first_has_written.set()
+                second_is_done.wait(timeout=10)
+            super().__setitem__(key, value)
+
+    monkeypatch.setattr("qcodes.dataset.data_set_cache._buffer_tails", _BufferTails())
+    shared = _append_rows(np.zeros((1, 2)), np.ones((1, 2)))
+    assert shared is not None
+    results: dict[str, npt.NDArray | None] = {}
+
+    def append(value: float) -> None:
+        name = threading.current_thread().name
+        results[name] = _append_rows(shared, np.full((1, 2), value))
+
+    first = threading.Thread(target=append, args=(5.0,), name="first")
+    second = threading.Thread(target=append, args=(7.0,), name="second")
+    first.start()
+    assert first_has_written.wait(timeout=10)
+    second.start()
+    second.join(timeout=10)
+    second_is_done.set()
+    first.join(timeout=10)
+    assert not first.is_alive() and not second.is_alive()
+
+    in_first, in_second = results["first"], results["second"]
+    assert in_first is not None and in_second is not None
+    assert not np.shares_memory(in_first, in_second)
+    np.testing.assert_array_equal(in_first, [[0, 0], [1, 1], [5, 5]])
+    np.testing.assert_array_equal(in_second, [[0, 0], [1, 1], [7, 7]])
     np.testing.assert_array_equal(shared, [[0, 0], [1, 1]])
 
 
