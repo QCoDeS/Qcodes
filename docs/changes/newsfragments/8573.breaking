@@ -1,0 +1,7 @@
+``InstrumentBase.add_parameter`` is now typed with overloads. Calling it without a
+``parameter_class`` is typed as returning a ``Parameter[Any, Any]``, so the result can be
+assigned to an attribute annotated with a more specific ``Parameter`` type. Calling it with a
+``parameter_class`` is typed as returning an instance of that class. As a result, the
+``TParameter`` ``TypeVar`` in ``qcodes.instrument.instrument_base`` is no longer used and has
+been deprecated. Importing it emits a ``QCoDeSDeprecationWarning``, and it will be removed in a
+future version.
