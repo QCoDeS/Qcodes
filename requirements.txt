@@ -78,7 +78,7 @@ executing==2.3.0
     # via stack-data
 fastjsonschema==2.22.3
     # via nbformat
-fonttools==4.68.0
+fonttools==4.69.1
     # via matplotlib
 fsspec==2026.9.0
     # via dask
