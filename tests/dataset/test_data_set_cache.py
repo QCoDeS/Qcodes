@@ -1244,6 +1244,33 @@ def test_append_rows_extends_a_shared_array_only_once() -> None:
 
 
 @pytest.mark.parametrize("tracked", [False, True], ids=["new_buffer", "in_place"])
+@pytest.mark.parametrize("unit", ["D", "s"])
+def test_insert_into_data_dict_rejects_timedelta_appended_to_datetime(
+    tracked: bool, unit: str
+) -> None:
+    # np.result_type gives the datetime dtype for this pair, but np.append casts
+    # with the rule "same_kind" and raises; an assignment would store the
+    # duration as a date counted from 1970-01-01
+    dates = np.array(["2026-01-01", "2026-01-02"], dtype=f"M8[{unit}]")
+    if tracked:
+        existing = _append_rows(dates[:1], dates[1:])
+        assert existing is not None
+    else:
+        existing = dates
+    new_values = np.array([1], dtype=f"m8[{unit}]")
+    assert _append_rows(existing, new_values) is None
+    with pytest.raises(TypeError, match="same_kind"):
+        _insert_into_data_dict(existing, new_values, None, None)
+    np.testing.assert_array_equal(existing, dates)
+    # a cast that np.append accepts is still written into the buffer
+    later = np.array(["2026-01-03"], dtype="M8[D]")
+    data, _ = _insert_into_data_dict(existing, later, None, None)
+    np.testing.assert_array_equal(data, np.append(dates, later, axis=0))
+    assert data.dtype == dates.dtype
+    assert isinstance(data.base, np.ndarray)
+
+
+@pytest.mark.parametrize("tracked", [False, True], ids=["new_buffer", "in_place"])
 def test_insert_into_data_dict_falls_back_where_the_append_into_a_buffer_fails(
     tracked: bool,
 ) -> None:

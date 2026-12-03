@@ -435,7 +435,9 @@ def _append_rows(
     spare rows is replaced by one with 1.5 times the rows required.
 
     Returns None if ``np.append`` would change the dtype or the shape after the
-    first axis, or for arrays of objects; these are left to ``np.append``.
+    first axis, if it would reject the cast of ``new_values`` to the dtype of
+    ``existing_values`` (timedelta64 appended to datetime64), or for arrays of
+    objects; these are left to ``np.append``.
     ``new_values`` and arrays not allocated here are never written to.
 
     Raises the ValueError of the assignment if ``new_values`` cannot be cast to
@@ -449,6 +451,9 @@ def _append_rows(
         or new_values.shape[1:] != existing_values.shape[1:]
         or np.result_type(existing_values.dtype, new_values.dtype)
         != existing_values.dtype
+        # the assignment below casts with the rule "unsafe", np.append with
+        # "same_kind"
+        or not np.can_cast(new_values.dtype, existing_values.dtype, casting="same_kind")
     ):
         return None
     n_existing = existing_values.shape[0]
