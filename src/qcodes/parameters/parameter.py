@@ -402,8 +402,6 @@ class Parameter(
                     )
 
                 exec_str_ask = getattr(instrument, "ask", None) if instrument else None
-                # TODO get_raw should also be a method here. This should probably be done by wrapping
-                # it with MethodType like above
                 get_raw_impl = Command(
                     arg_count=0,
                     cmd=get_cmd,
@@ -434,8 +432,6 @@ class Parameter(
                 exec_str_write = (
                     getattr(instrument, "write", None) if instrument else None
                 )
-                # TODO set_raw should also be a method here. This should probably be done by wrapping
-                # it with MethodType like above
                 set_raw_impl = Command(
                     arg_count=1, cmd=set_cmd, exec_str=exec_str_write
                 )
