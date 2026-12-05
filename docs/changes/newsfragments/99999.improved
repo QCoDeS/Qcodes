@@ -1,0 +1,8 @@
+The ``IDN`` parameter of instruments is now typed as returning a ``dict`` of
+strings, which is what ``Instrument.get_idn`` returns. Strictly the values may
+be ``None``, but that is left out of the type since otherwise every use would
+have to check for it. ``SweepFixedValues.__getitem__`` is typed as accepting an
+``int`` as well as a ``slice``, which already worked at runtime, and the
+``multichan_paramclass`` argument of ``AutoLoadableChannelList`` is typed as a
+subclass of ``MultiChannelInstrumentParameter``, as its docstring already
+required.
