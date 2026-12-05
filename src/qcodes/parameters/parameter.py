@@ -10,8 +10,6 @@ from typing import TYPE_CHECKING, Any, Generic, Literal
 
 from typing_extensions import TypedDict
 
-from qcodes.utils import qcodes_abstractmethod
-
 from .command import Command
 from .parameter_base import (
     InstrumentTypeVar_co,
@@ -463,30 +461,43 @@ class Parameter(
         self._docstring = docstring
         self.__doc__ = self._build__doc__()
 
-    @qcodes_abstractmethod
     def get_raw(self) -> ParamRawDataType:
         """
         Call the ``get_raw`` implementation generated from ``get_cmd``.
 
-        This method stays marked as abstract so that
-        :attr:`~ParameterBase._implements_get_raw` keeps reporting ``False``
-        for :class:`Parameter` itself: a subclass is still expected to either
-        override ``get_raw`` or supply a ``get_cmd``.
+        Subclasses may override this method instead of supplying a ``get_cmd``.
         """
         if self._get_raw_impl is None:
             raise NotImplementedError
         return self._get_raw_impl()
 
-    @qcodes_abstractmethod
     def set_raw(self, value: ParamRawDataType) -> None:
         """
         Call the ``set_raw`` implementation generated from ``set_cmd``.
 
-        See :meth:`get_raw` for why this method stays marked as abstract.
+        Subclasses may override this method instead of supplying a ``set_cmd``.
         """
         if self._set_raw_impl is None:
             raise NotImplementedError
         self._set_raw_impl(value)
+
+    # ``get_raw`` and ``set_raw`` above only dispatch to the implementation
+    # generated from ``get_cmd``/``set_cmd``, so they do not count as
+    # implementing them. Only an override, e.g. in a subclass, does.
+
+    @property
+    def _implements_get_raw(self) -> bool:
+        return (
+            getattr(self.get_raw, "__func__", None) is not Parameter.get_raw
+            and super()._implements_get_raw
+        )
+
+    @property
+    def _implements_set_raw(self) -> bool:
+        return (
+            getattr(self.set_raw, "__func__", None) is not Parameter.set_raw
+            and super()._implements_set_raw
+        )
 
     def _build__doc__(self) -> str:
         if len(self.validators) == 0:
