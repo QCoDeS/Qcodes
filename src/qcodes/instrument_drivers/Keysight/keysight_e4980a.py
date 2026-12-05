@@ -207,9 +207,12 @@ class KeysightE4980A(VisaInstrument):
         super().__init__(name, address, **kwargs)
 
         idn = self.IDN.get()
+        firmware = idn["firmware"]
+        if firmware is None:
+            raise RuntimeError(f"{self.full_name} did not report its firmware")
 
         self.has_firmware_a_02_10_or_above = version.parse(
-            convert_legacy_version_to_supported_version(idn["firmware"])
+            convert_legacy_version_to_supported_version(firmware)
         ) >= version.parse(convert_legacy_version_to_supported_version("A.02.10"))
 
         self.has_option_001 = "001" in self._options()

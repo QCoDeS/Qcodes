@@ -96,9 +96,7 @@ class Instrument(InstrumentBase, metaclass=instrument_meta_class):
         super().__init__(name=name, **kwargs)
         self.__state = _InstrumentState.OPEN
 
-        # the data type is strictly speaking dict[str, str | None]
-        # but we omit the | None since otherwise a lot of asserts would be required
-        self.IDN: Parameter[dict[str, str], Self] = self.add_parameter(
+        self.IDN: Parameter[dict[str, str | None], Self] = self.add_parameter(
             "IDN", get_cmd=self.get_idn, vals=Anything()
         )
         """

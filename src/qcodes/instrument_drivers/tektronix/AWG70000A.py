@@ -507,7 +507,10 @@ class TektronixAWG70000Base(VisaInstrument):
         super().__init__(name, address, **kwargs)
 
         # The 'model' value begins with 'AWG'
-        self.model = self.IDN()["model"][3:]
+        model = self.IDN()["model"]
+        if model is None:
+            raise RuntimeError(f"{self.full_name} did not report its model")
+        self.model = model[3:]
 
         if self.model not in ["70001A", "70002A", "70001B", "70002B", "5208"]:
             raise ValueError(

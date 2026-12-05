@@ -28,7 +28,10 @@ class Agilent344xxA(VisaInstrument):
         super().__init__(name, address, **kwargs)
 
         idn = self.IDN.get()
-        self.model = idn["model"]
+        model = idn["model"]
+        if model is None:
+            raise RuntimeError(f"{self.full_name} did not report its model")
+        self.model = model
 
         NPLC_list = {
             "34401A": [0.02, 0.2, 1, 10, 100],

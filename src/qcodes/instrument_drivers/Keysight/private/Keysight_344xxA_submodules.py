@@ -716,7 +716,10 @@ class Keysight344xxA(KeysightErrorQueueMixin, VisaInstrument):
         super().__init__(name, address, **kwargs)
 
         idn = self.IDN.get()
-        self.model = idn["model"]
+        model = idn["model"]
+        if model is None:
+            raise RuntimeError(f"{self.full_name} did not report its model")
+        self.model = model
         """The model number of the instrument"""
 
         self.is_34465A_34470A = self.model in ["34465A", "34470A"]
@@ -726,11 +729,15 @@ class Keysight344xxA(KeysightErrorQueueMixin, VisaInstrument):
         # Instrument specifications
 
         options = self._options()
+        firmware = idn["firmware"]
         self.has_DIG = self.is_34465A_34470A and (
             "DIG" in options
-            or version.parse(convert_legacy_version_to_supported_version("A.03"))
-            <= version.parse(
-                convert_legacy_version_to_supported_version(idn["firmware"])[:11]
+            or (
+                firmware is not None
+                and version.parse(convert_legacy_version_to_supported_version("A.03"))
+                <= version.parse(
+                    convert_legacy_version_to_supported_version(firmware)[:11]
+                )
             )
         )
         # Note that the firmware version check is still needed because
