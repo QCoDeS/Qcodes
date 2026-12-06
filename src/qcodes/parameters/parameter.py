@@ -289,7 +289,7 @@ class Parameter(
     _get_raw_impl: Callable[[], ParamRawDataType] | None = None
     """Implementation of ``get_raw`` generated from ``get_cmd``, if any."""
 
-    _set_raw_impl: Callable[[ParamRawDataType], None] | None = None
+    _set_raw_impl: Callable[[ParamRawDataType], Any] | None = None
     """Implementation of ``set_raw`` generated from ``set_cmd``, if any."""
 
     def __init__(
@@ -416,7 +416,7 @@ class Parameter(
                 " set_raw is an error."
             )
         elif not self._implements_set_raw and set_cmd is not False:
-            set_raw_impl: Callable[[ParamRawDataType], None]
+            set_raw_impl: Callable[[ParamRawDataType], Any]
             if set_cmd is None:
                 set_raw_impl = MethodType(_set_manual_parameter, self)
             else:
@@ -471,15 +471,17 @@ class Parameter(
             raise NotImplementedError
         return self._get_raw_impl()
 
-    def set_raw(self, value: ParamRawDataType) -> None:
+    def set_raw(self, value: ParamRawDataType) -> Any:
         """
         Call the ``set_raw`` implementation generated from ``set_cmd``.
 
+        Returns what that implementation returns: the value for a parameter
+        without a ``set_cmd``, and the result of the command otherwise.
         Subclasses may override this method instead of supplying a ``set_cmd``.
         """
         if self._set_raw_impl is None:
             raise NotImplementedError
-        self._set_raw_impl(value)
+        return self._set_raw_impl(value)
 
     # ``get_raw`` and ``set_raw`` above only dispatch to the implementation
     # generated from ``get_cmd``/``set_cmd``, so they do not count as

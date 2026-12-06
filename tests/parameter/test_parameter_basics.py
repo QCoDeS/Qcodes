@@ -220,6 +220,18 @@ def test_parameter_call() -> None:
         p(2, value=2)  # type: ignore[call-overload]
 
 
+def test_set_raw_returns_the_result_of_the_implementation() -> None:
+    # set_raw passes on what the implementation generated from set_cmd returns
+    manual = Parameter("manual", get_cmd=None, set_cmd=None)
+    assert manual.set_raw(23) == 23
+
+    def set_cmd(value: float) -> str:
+        return f"set to {value}"
+
+    with_cmd = Parameter("with_cmd", set_cmd=set_cmd)
+    assert with_cmd.set_raw(1) == "set to 1"
+
+
 def test_parameter_set_is_typed() -> None:
     p: Parameter[int] = Parameter("test", get_cmd=None, set_cmd=None, vals=vals.Ints())
 
