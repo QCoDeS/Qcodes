@@ -1,7 +1,9 @@
 The ``IDN`` parameter of instruments is now typed as returning a ``dict`` with
 ``str | None`` values, which is what ``Instrument.get_idn`` returns: fields that
 the instrument does not report, or all of them if the query fails, are
-``None``. The drivers that read the model or firmware from ``IDN`` now raise a
+``None``. The AlazarTech digitizers, whose ``get_idn`` also returns integers, type
+``IDN`` as returning ``str | int | None`` values. The drivers that read the model
+or firmware from ``IDN`` now raise a
 ``RuntimeError`` naming the missing field if it is ``None``, rather than failing
 later with a ``TypeError``. The exception is the firmware of the Keysight 344xxA
 digital multimeters, which is only used to detect the DIG option; if it is not

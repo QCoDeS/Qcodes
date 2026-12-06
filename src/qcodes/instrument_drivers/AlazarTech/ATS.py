@@ -20,7 +20,9 @@ from .utils import TraceParameter
 
 if TYPE_CHECKING:
     from collections.abc import Generator, Sequence
-    from typing import Unpack
+    from typing import Self, Unpack
+
+    from qcodes.parameters import Parameter
 
 logger = logging.getLogger(__name__)
 
@@ -58,6 +60,14 @@ class AlazarTechATS(Instrument):
     dll_path = "C:\\WINDOWS\\System32\\ATSApi"
 
     api: AlazarATSAPI
+
+    # get_idn below also returns integers, so IDN does too. This is as
+    # incompatible with Instrument as the override of get_idn itself.
+    IDN: Parameter[dict[str, str | int | None], Self]  # type: ignore[assignment]
+    """
+    Standard IDN parameter. Unlike for most instruments, some of the values
+    returned by :meth:`get_idn` are integers.
+    """
 
     # override channels in a subclass if needed
     channels = 2
