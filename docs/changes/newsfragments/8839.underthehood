@@ -1,5 +1,3 @@
-``DataSet._finalize_res_dict_standalones`` now appends to its result list
-directly instead of building intermediate lists. The intermediate lists took
-their element type from the branch that built them rather than from the
-declaration, and ``dict`` is invariant in its value type, so the result was not
-assignable back. There is no change in behaviour.
+The private method ``DataSet._finalize_res_dict_standalones`` has been removed.
+It was no longer called anywhere since its only, already commented out, call was
+removed.

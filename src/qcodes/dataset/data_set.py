@@ -1650,35 +1650,6 @@ class DataSet(BaseDataSet):
 
         return res_list
 
-    @staticmethod
-    def _finalize_res_dict_standalones(
-        result_dict: Mapping[ParamSpecBase, npt.NDArray],
-    ) -> list[dict[str, VALUE]]:
-        """
-        Massage all standalone parameters into the correct shape
-        """
-        res_list: list[dict[str, VALUE]] = []
-        for param, value in result_dict.items():
-            if param.type == "text":
-                if value.shape:
-                    res_list.extend({param.name: str(val)} for val in value)
-                else:
-                    res_list.append({param.name: str(value)})
-            elif param.type == "numeric":
-                if value.shape:
-                    res_list.extend({param.name: number} for number in value)
-                else:
-                    res_list.append({param.name: float(value)})
-            elif param.type == "complex":
-                if value.shape:
-                    res_list.extend({param.name: number} for number in value)
-                else:
-                    res_list.append({param.name: complex(value)})
-            else:
-                res_list.append({param.name: value})
-
-        return res_list
-
     def _flush_data_to_database(self, block: bool = False) -> None:
         """
         Write the in-memory results to the database.
