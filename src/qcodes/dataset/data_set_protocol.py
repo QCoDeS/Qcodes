@@ -480,7 +480,7 @@ class BaseDataSet(DataSetProtocol, Protocol):
         """
         Validate that the provided parameters have a name and return those
         names as a list.
-        The Parameters may be a mix of strings, ParamSpecsBase or ordinary
+        The Parameters may be a mix of strings, ParamSpecBase objects or ordinary
         QCoDeS parameters.
         """
 
