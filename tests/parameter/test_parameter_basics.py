@@ -232,6 +232,15 @@ def test_set_raw_returns_the_result_of_the_implementation() -> None:
     assert with_cmd.set_raw(1) == "set to 1"
 
 
+def test_raw_methods_without_commands_raise() -> None:
+    # without get_cmd/set_cmd there is no implementation to dispatch to
+    p = Parameter("p", get_cmd=False, set_cmd=False)
+    with pytest.raises(NotImplementedError):
+        p.get_raw()
+    with pytest.raises(NotImplementedError):
+        p.set_raw(1)
+
+
 def test_parameter_set_is_typed() -> None:
     p: Parameter[int] = Parameter("test", get_cmd=None, set_cmd=None, vals=vals.Ints())
 
