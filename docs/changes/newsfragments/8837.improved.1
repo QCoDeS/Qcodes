@@ -1,7 +1,8 @@
 The ``IDN`` parameter of instruments is now typed as returning a ``dict`` with
 ``str | None`` values, which is what ``Instrument.get_idn`` returns: fields that
-the instrument does not report, or all of them if the query fails, are
-``None``. The AlazarTech digitizers and the Harvard DecaDAC, whose ``get_idn``
+the instrument does not report are ``None``. If the query fails, the model
+is set to the instrument name and the other fields are ``None``. The
+AlazarTech digitizers and the Harvard DecaDAC, whose ``get_idn``
 return integers for some or all fields, type ``IDN`` accordingly. The drivers
 that read the model or firmware from ``IDN`` now raise a ``RuntimeError``
 naming the missing field if it is ``None``, rather than failing later with a
