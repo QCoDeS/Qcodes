@@ -1,0 +1,7 @@
+Several example notebooks no longer rely on more than the types of the objects
+they use promise. They pass ``squeeze=False`` to ``dond`` before unpacking its
+result, check that a configuration is loaded before reading from it, narrow
+datasets and parameters to the classes that provide the API they use, match the
+signature of ``set_raw`` when overriding it, and use the enum keys of the
+Keysight B1500 module dictionaries. The tests in the notebook on creating
+simulated PyVISA instruments now use the driver that the notebook defines.
