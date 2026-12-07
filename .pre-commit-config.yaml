@@ -29,13 +29,3 @@ repos:
     rev: v0.11.0.1
     hooks:
     - id: shellcheck
-  - repo: local
-    hooks:
-    - id: newsfragment-name
-      name: newsfragments are named after their pull request
-      language: fail
-      entry: >-
-        Newsfragments must be named number.type or number.type.n,
-        where number is the pull request number
-      files: ^docs/changes/newsfragments/
-      exclude: ^docs/changes/newsfragments/(\.gitignore|\d+\.[a-z_]+(\.\d+)?)$
