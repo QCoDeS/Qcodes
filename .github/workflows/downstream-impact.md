@@ -127,8 +127,10 @@ pre-agent-steps:
       if ! gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" > "$ctx/pr.diff"; then
         diff_note="The PR diff could not be downloaded (it may be too large). Use the changed files listed in pr.json and the QCoDeS source in the workspace."
       fi
+      # gh-aw marks its comments with "gh-aw-workflow-call-id: <owner>/<repo>/downstream-impact"
+      # (older versions: "gh-aw-workflow-id: downstream-impact").
       previous=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
-        --jq '[.[] | select(.body | contains("gh-aw-workflow-id: downstream-impact"))] | length' \
+        --jq '[.[] | select(.body | test("gh-aw-workflow-(call-)?id: ([^ ]*/)?downstream-impact "))] | length' \
         | awk '{n += $1} END {print n + 0}')
 
       : > "$ctx/qcodes-imports.txt"
