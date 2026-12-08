@@ -42,10 +42,12 @@ permissions:
   # not to a person. Don't replace this with a personal access token.
   copilot-requests: write
 
-engine: copilot
-# Keep Copilot's own automatic model choice, which the replay tests used, instead of gh-aw's
-# per-run model routing.
-model-routing: false
+engine:
+  id: copilot
+  # The model that the replay tests used. Copilot's automatic choice picks a different model
+  # on GitHub. The fallback is only used if this model is unavailable.
+  model: gpt-6-luna
+  fallback-models: [gpt-6.2-sol]
 
 timeout-minutes: 20
 # Upper bounds on inference cost, in AI credits (1 credit = 0.01 USD): per run, and per day for all runs.
