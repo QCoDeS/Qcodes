@@ -379,6 +379,12 @@ requirements.
 - We measure code coverage using `Codecov`. This measures if a line of code is executed as part of a test.
   As much as possible we would encourage you to add tests to cover all changes. However, this may not always be
   possible especially when writing instrument drivers.
+- An experimental AI check of downstream impact. For pull requests that change ``src/qcodes``, Copilot reads the
+  diff next to the source code of a few public packages built on QCoDeS, such as Qcodes_contrib_drivers,
+  Qcodes_loop and plottr. If it finds code there that the change would break or make behave differently, it posts a
+  comment on the pull request. The findings can be incomplete or wrong, so treat them as pointers to check.
+  The check runs automatically for pull requests from branches in this repository. For pull requests from forks,
+  a maintainer can start it from the Actions tab.
 
 Documenting QCoDeS
 ~~~~~~~~~~~~~~~~~~

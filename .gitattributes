@@ -3,3 +3,5 @@ qcodes/_version.py export-subst
 *.py text
 *.{cmd,[cC][mM][dD]} text eol=crlf
 *.{bat,[bB][aA][tT]} text eol=crlf
+
+.github/workflows/*.lock.yml linguist-generated=true
