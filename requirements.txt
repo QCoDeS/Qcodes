@@ -229,7 +229,7 @@ numpy==2.5.5
     #   zhinst-timing-models
     #   zhinst-toolkit
     #   zhinst-utils
-opentelemetry-api==1.45.2
+opentelemetry-api==1.45.3
     # via
     #   qcodes (pyproject.toml)
     #   qcodes
