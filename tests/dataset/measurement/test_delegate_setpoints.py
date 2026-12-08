@@ -54,3 +54,47 @@ def test_measure_delegate_of_parameter_with_setpoints() -> None:
     data = datasaver.dataset.get_parameter_data()
     np.testing.assert_array_equal(data["dp"]["p"][0], np.arange(10))
     np.testing.assert_array_equal(data["dp"]["dp"][0], np.linspace(0, 1, 10))
+
+
+def test_adding_to_delegate_depends_on_does_not_leak_to_source() -> None:
+    # Adding a dependency through one delegate of a plain source must only
+    # affect that delegate, not the source or other delegates of it.
+    source = Parameter("source", set_cmd=None, get_cmd=None)
+    axis = Parameter("axis", set_cmd=None, get_cmd=None)
+    first = DelegateParameter("first", source=source)
+    second = DelegateParameter("second", source=source)
+
+    first.depends_on.add(axis)
+
+    assert list(first.depends_on) == [axis]
+    assert list(source.depends_on) == []
+    assert list(second.depends_on) == []
+
+
+@pytest.mark.usefixtures("experiment")
+def test_measure_second_delegate_after_adding_to_first() -> None:
+    source = Parameter("source", set_cmd=None, get_cmd=None, initial_value=1.0)
+    axis = Parameter("axis", set_cmd=None, get_cmd=None)
+    first = DelegateParameter("first", source=source)
+    second = DelegateParameter("second", source=source)
+    first.depends_on.add(axis)
+
+    meas = Measurement()
+    meas.register_parameter(second)
+    with meas.run() as datasaver:
+        datasaver.add_result((second, second()))
+
+    data = datasaver.dataset.get_parameter_data()
+    assert data["second"]["second"][0] == 1.0
+
+
+def test_depends_on_added_without_source_persists() -> None:
+    axis = Parameter("axis", set_cmd=None, get_cmd=None)
+    delegate = DelegateParameter("delegate", source=None)
+
+    delegate.depends_on.add(axis)
+    assert list(delegate.depends_on) == [axis]
+
+    # It also survives attaching a plain source afterwards.
+    delegate.source = Parameter("source", set_cmd=None, get_cmd=None)
+    assert list(delegate.depends_on) == [axis]

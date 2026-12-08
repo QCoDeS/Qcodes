@@ -251,12 +251,23 @@ class DelegateParameter(
     @property
     def depends_on(self) -> ParameterSet:
         """
-        The parameters that the source depends on, e.g. the setpoints of a
-        :class:`.ParameterWithSetpoints`. Empty if there is no source.
+        The parameters that this parameter depends on.
+
+        If the source has dependencies, e.g. the setpoints of a
+        :class:`.ParameterWithSetpoints`, they are included, followed by any
+        dependencies added to this parameter itself. This is then a new set,
+        so adding to it does not change the source or this parameter.
+
+        Otherwise this parameter's own set is returned, as for any other
+        parameter, so dependencies can still be added to it directly.
         """
-        if self.source is None:
-            return ParameterSet()
-        return self.source.depends_on
+        if self.source is None or len(self.source.depends_on) == 0:
+            return self._depends_on
+        # Copy so that changes never reach the source's own set, which is
+        # shared with every other delegate of the same source.
+        combined = ParameterSet(list(self.source.depends_on))
+        combined.update(self._depends_on)
+        return combined
 
     def unpack_self(self, value: ValuesType) -> list[tuple[ParameterBase, ValuesType]]:
         if self.source is None or len(self.source.depends_on) == 0:
