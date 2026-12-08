@@ -1,0 +1,27 @@
+# Temporary workflow for a test. Not meant to be merged.
+name: Temporary CI test
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/temporary-ci-test.yml"
+
+permissions:
+  contents: read
+  copilot-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install Copilot CLI
+        run: |
+          npm install -g @github/copilot
+          copilot --version
+
+      - name: Run Copilot CLI with GITHUB_TOKEN
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          copilot -p "Reply with the single word: ok" -s --no-ask-user
