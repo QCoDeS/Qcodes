@@ -1,0 +1,6 @@
+Several tests now state the types they rely on: test inputs are declared with
+the types that the code under test expects, optional attributes are checked
+before they are read, casts that these annotations made redundant are removed,
+the Keysight 34465A tests mock ``ask`` with ``patch.object`` rather than
+assigning to the method, and the ``exc_info`` of a log record is checked for
+truthiness before it is indexed.

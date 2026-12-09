@@ -86,10 +86,7 @@ class _Sweeper:
         self,
     ) -> tuple[tuple[tuple[SweepVarType, ...] | SweepVarType, ...], ...]:
         sweeps = tuple(sweep.get_setpoints() for sweep in self._sweeps)
-        return cast(
-            "tuple[tuple[tuple[SweepVarType, ...] | SweepVarType, ...], ...]",
-            tuple(itertools.product(*sweeps)),
-        )
+        return tuple(itertools.product(*sweeps))
 
     def _make_single_point_setpoints_dict(self, index: int) -> dict[str, SweepVarType]:
         setpoint_dict = {}
@@ -799,9 +796,12 @@ def dond(
             ExitStack() as stack,
             params_meas_caller as call_params_meas,
         ):
+            parent_span = trace.get_current_span()
             datasavers = [
                 stack.enter_context(
-                    group.measurement_cxt.run(in_memory_cache=in_memory_cache)
+                    group.measurement_cxt.run(
+                        in_memory_cache=in_memory_cache, parent_span=parent_span
+                    )
                 )
                 for group in measurements.groups
             ]

@@ -1,0 +1,4 @@
+End measurement trace spans and restore the active tracing context when entering
+or leaving a measurement fails, including interruptions. Keep multi-dataset
+``dond`` measurement spans as siblings without changing acquisition or cleanup
+order.

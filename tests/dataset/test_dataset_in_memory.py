@@ -1,4 +1,5 @@
 import contextlib
+import json
 import os
 import re
 import shutil
@@ -500,6 +501,9 @@ def test_load_from_db(
     loaded_ds = load_by_id(ds.run_id)
     assert isinstance(loaded_ds, DataSetInMem)
     assert loaded_ds.snapshot == ds.snapshot
+    assert ds.snapshot_raw is not None
+    assert json.loads(ds.snapshot_raw) == ds.snapshot
+    assert loaded_ds.snapshot_raw == ds.snapshot_raw
     assert loaded_ds.export_info == ds.export_info
     assert loaded_ds.metadata == ds.metadata
 

@@ -53,7 +53,7 @@ comm==0.2.3
     #   ipywidgets
 contourpy==1.4.0
     # via matplotlib
-coverage==7.17.5
+coverage==7.18.0
     # via
     #   qcodes (pyproject.toml)
     #   pytest-cov
@@ -96,7 +96,7 @@ h5py==3.16.0
     #   qcodes-loop
 hickle==5.0.4
     # via qcodes-loop
-hypothesis==6.170.17
+hypothesis==6.170.27
     # via qcodes (pyproject.toml)
 idna==3.20
     # via requests
@@ -168,7 +168,7 @@ librt==0.17.0
     # via mypy
 locket==1.0.0
     # via partd
-lxml==6.1.3
+lxml==6.2.1
     # via qcodes (pyproject.toml)
 lxml-stubs==0.5.1
     # via qcodes (pyproject.toml)
@@ -229,7 +229,7 @@ numpy==2.5.5
     #   zhinst-timing-models
     #   zhinst-toolkit
     #   zhinst-utils
-opentelemetry-api==1.45.2
+opentelemetry-api==1.45.3
     # via
     #   qcodes (pyproject.toml)
     #   qcodes
@@ -247,7 +247,7 @@ packaging==26.4
     #   sphinx
     #   versioningit
     #   xarray
-pandas==3.1.1
+pandas==3.1.2
     # via
     #   qcodes (pyproject.toml)
     #   qcodes
@@ -270,7 +270,7 @@ pillow==13.0.0
     #   qcodes (pyproject.toml)
     #   matplotlib
     #   qcodes
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via jupyter-core
 pluggy==1.7.0
     # via
@@ -365,11 +365,11 @@ schema==0.7.8
     # via broadbean
 scipy==1.18.1
     # via qcodes (pyproject.toml)
-snowballstemmer==3.1.1
+snowballstemmer==3.2.1
     # via sphinx
 sortedcontainers==2.4.0
     # via hypothesis
-soupsieve==4.1.3
+soupsieve==4.1.4
     # via beautifulsoup4
 sphinx==8.2.3
     # via
@@ -443,7 +443,7 @@ traitlets==5.16.1
     #   nbsphinx
 types-jsonschema==4.26.0.20261006
     # via qcodes (pyproject.toml)
-types-networkx==3.6.1.20261122
+types-networkx==3.6.1.20261126
     # via qcodes (pyproject.toml)
 types-pywin32==312.0.0.20261122
     # via qcodes (pyproject.toml)
@@ -451,7 +451,7 @@ types-requests==2.33.0.20261030
     # via qcodes (pyproject.toml)
 types-tabulate==0.10.0.20261006
     # via qcodes (pyproject.toml)
-types-tqdm==4.70.0.20261122
+types-tqdm==4.70.0.20261201
     # via qcodes (pyproject.toml)
 typing-extensions==4.16.0
     # via

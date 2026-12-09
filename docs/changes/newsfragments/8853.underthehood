@@ -1,0 +1,4 @@
+The downstream impact check now uses a fixed Copilot model, the one its replay tests used, instead
+of Copilot's automatic choice. It also finds its own earlier comment on a pull request again, so that
+it can update that comment when a later version of the pull request no longer affects the downstream
+packages.

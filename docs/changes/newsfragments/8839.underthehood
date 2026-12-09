@@ -1,0 +1,3 @@
+The private method ``DataSet._finalize_res_dict_standalones`` has been removed.
+It was no longer called anywhere since its only, already commented out, call was
+removed.

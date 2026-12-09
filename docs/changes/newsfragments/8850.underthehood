@@ -1,0 +1,4 @@
+Pull requests that change ``src/qcodes`` can now be checked for their effect on public packages
+built on QCoDeS, such as Qcodes_contrib_drivers, Qcodes_loop and plottr. An experimental GitHub
+Agentic Workflow lets Copilot read the diff next to the source code of these packages, and comments
+on the pull request when it finds code there that would break or behave differently.

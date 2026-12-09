@@ -654,9 +654,15 @@ class Runner:
         )
         with ExitStack() as stack:
             stack.enter_context(trace.use_span(self._span, end_on_exit=True))
-
+            try:
+                datasaver = self._enter_measurement()
+            except BaseException:
+                self._span.set_status(trace.Status(trace.StatusCode.ERROR))
+                raise
             self._exit_stack = stack.pop_all()
+        return datasaver
 
+    def _enter_measurement(self) -> DataSaver:
         # TODO: should user actions really precede the dataset?
         # first do whatever bootstrapping the user specified
         for func, args in self.enteractions:
@@ -773,6 +779,19 @@ class Runner:
         exception_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
+        with self._exit_stack:
+            try:
+                self._exit_measurement(exception_type, exception_value, traceback)
+            except BaseException:
+                self._span.set_status(trace.Status(trace.StatusCode.ERROR))
+                raise
+
+    def _exit_measurement(
+        self,
+        exception_type: type[BaseException] | None,
+        exception_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
         with DelayedKeyboardInterrupt(
             context={"reason": "qcodes measurement exit", "qcodes_guid": self.ds.guid}
         ):
@@ -816,7 +835,6 @@ class Runner:
             )
             if isinstance(self.ds, DataSet):
                 self.ds.unsubscribe_all()
-            self._exit_stack.close()
 
 
 class Measurement:
