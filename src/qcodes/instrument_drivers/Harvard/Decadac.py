@@ -11,7 +11,7 @@ from qcodes.instrument import (
 )
 
 if TYPE_CHECKING:
-    from typing import Unpack
+    from typing import Self, Unpack
 
     from qcodes.parameters import Parameter
 
@@ -503,6 +503,15 @@ class HarvardDecadac(VisaInstrument, DacReader):
     DAC_CHANNEL_CLASS = HarvardDecadacChannel
     DAC_SLOT_CLASS = HarvardDecadacSlot
 
+    # get_idn below returns the serial number and hardware version as
+    # integers, so IDN does too. Like the override of get_idn, this is
+    # incompatible with Instrument.
+    IDN: "Parameter[dict[str, int], Self]"  # type: ignore[assignment]
+    """
+    IDN parameter. Since the DAC does not support ``*IDN``, it only
+    contains the serial number and hardware version, as integers.
+    """
+
     def __init__(
         self,
         name: str,
@@ -584,13 +593,13 @@ class HarvardDecadac(VisaInstrument, DacReader):
             while chan.slope.get():
                 pass
 
-    def get_idn(self):
+    def get_idn(self) -> dict[str, int]:  # type: ignore[override]
         """
         Attempt to identify the dac. Since we don't have standard SCPI
         commands, ``*IDN`` will do nothing on this DAC.
 
         Returns:
-            A dict containing a serial and hardware version
+            A dict containing a serial and hardware version, as integers
 
         """
         self._feature_detect()

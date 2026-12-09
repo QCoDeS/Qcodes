@@ -341,7 +341,10 @@ class OxfordMercuryiPS(VisaInstrument):
             )
 
         super().__init__(name, address, **kwargs)
-        self.firmware = self.IDN()["firmware"]
+        firmware = self.IDN()["firmware"]
+        if firmware is None:
+            raise RuntimeError(f"{self.full_name} did not report its firmware")
+        self.firmware = firmware
 
         # TODO: Query instrument to ensure which PSUs are actually present
         GRPX = OxfordMercuryWorkerPS(self, "GRPX", "GRPX")

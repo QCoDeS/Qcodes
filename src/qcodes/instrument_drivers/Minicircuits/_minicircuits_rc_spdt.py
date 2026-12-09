@@ -85,7 +85,10 @@ class MiniCircuitsRCSPDT(IPInstrument):
         )
 
         _chanlist = ["a", "b", "c", "d", "e", "f", "g", "h"]
-        _max_channel_number = int(self.IDN()["model"][3])
+        model = self.IDN()["model"]
+        if model is None:
+            raise RuntimeError(f"{self.full_name} did not report its model")
+        _max_channel_number = int(model[3])
         _chanlist = _chanlist[0:_max_channel_number]
 
         for c in _chanlist:

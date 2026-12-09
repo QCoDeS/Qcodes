@@ -72,6 +72,33 @@ def test_has_dig_option(driver: Keysight34465A) -> None:
     assert True is driver.has_DIG
 
 
+@pytest.mark.parametrize("options", [("DIG", "MEM"), ("MEM",)])
+def test_has_dig_option_without_firmware(
+    mocker: "MockerFixture", options: tuple[str, ...]
+) -> None:
+    # without a firmware version, the DIG option can only be detected from *OPT?
+    mocker.patch.object(
+        Keysight34465A,
+        "get_idn",
+        return_value={
+            "vendor": "Keysight",
+            "model": "34465A",
+            "serial": None,
+            "firmware": None,
+        },
+    )
+    mocker.patch.object(Keysight34465A, "_options", return_value=options)
+    keysight_sim = Keysight34465A(
+        "keysight_34465A_sim",
+        address="GPIB::1::INSTR",
+        pyvisa_sim_file="Keysight_34465A.yaml",
+    )
+    try:
+        assert keysight_sim.has_DIG is ("DIG" in options)
+    finally:
+        Keysight34465A.close_all()
+
+
 def test_model_flag(driver: Keysight34465A) -> None:
     assert True is driver.is_34465A_34470A
 

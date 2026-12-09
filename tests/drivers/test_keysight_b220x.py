@@ -27,7 +27,9 @@ def uut() -> "Generator[KeysightB220X, None, None]":
 
 
 def test_idn_command(uut: KeysightB220X) -> None:
-    assert "AGILENT" in uut.IDN()["vendor"]
+    vendor = uut.IDN()["vendor"]
+    assert vendor is not None
+    assert "AGILENT" in vendor
     assert 0 == uut.get_status()
 
 

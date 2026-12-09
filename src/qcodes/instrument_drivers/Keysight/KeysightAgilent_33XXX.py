@@ -530,7 +530,10 @@ class Keysight33xxx(KeysightErrorQueueMixin, VisaInstrument):
         """
 
         super().__init__(name, address, **kwargs)
-        self.model = self.IDN()["model"]
+        model = self.IDN()["model"]
+        if model is None:
+            raise RuntimeError(f"{self.full_name} did not report its model")
+        self.model = model
 
         if self.model not in self.__class__.__name__:
             log.warning(
