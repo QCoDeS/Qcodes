@@ -286,6 +286,12 @@ class Parameter(
 
     """
 
+    _get_raw_impl: Callable[[], ParamRawDataType] | None = None
+    """Implementation of ``get_raw`` generated from ``get_cmd``, if any."""
+
+    _set_raw_impl: Callable[[ParamRawDataType], Any] | None = None
+    """Implementation of ``set_raw`` generated from ``set_cmd``, if any."""
+
     def __init__(
         self,
         name: str,
@@ -382,9 +388,9 @@ class Parameter(
                 " get_raw is an error."
             )
         elif not self._implements_get_raw and get_cmd is not False:
+            get_raw_impl: Callable[[], ParamRawDataType]
             if get_cmd is None:
-                # ignore typeerror since mypy does not allow setting a method dynamically
-                self.get_raw = MethodType(_get_manual_parameter, self)  # type: ignore[method-assign]
+                get_raw_impl = MethodType(_get_manual_parameter, self)
             else:
                 if isinstance(get_cmd, str) and instrument is None:
                     raise TypeError(
@@ -394,16 +400,14 @@ class Parameter(
                     )
 
                 exec_str_ask = getattr(instrument, "ask", None) if instrument else None
-                # TODO get_raw should also be a method here. This should probably be done by wrapping
-                # it with MethodType like above
-                # ignore typeerror since mypy does not allow setting a method dynamically
-                self.get_raw = Command(  # type: ignore[method-assign]
+                get_raw_impl = Command(
                     arg_count=0,
                     cmd=get_cmd,
                     exec_str=exec_str_ask,
                 )
+            self._get_raw_impl = get_raw_impl
             self._gettable = True
-            self.get = self._wrap_get(self.get_raw)
+            self.get = self._wrap_get(get_raw_impl)
 
         if self._implements_set_raw and set_cmd not in (None, False):
             raise TypeError(
@@ -412,9 +416,9 @@ class Parameter(
                 " set_raw is an error."
             )
         elif not self._implements_set_raw and set_cmd is not False:
+            set_raw_impl: Callable[[ParamRawDataType], Any]
             if set_cmd is None:
-                # ignore typeerror since mypy does not allow setting a method dynamically
-                self.set_raw = MethodType(_set_manual_parameter, self)  # type: ignore[method-assign]
+                set_raw_impl = MethodType(_set_manual_parameter, self)
             else:
                 if isinstance(set_cmd, str) and instrument is None:
                     raise TypeError(
@@ -426,14 +430,12 @@ class Parameter(
                 exec_str_write = (
                     getattr(instrument, "write", None) if instrument else None
                 )
-                # TODO get_raw should also be a method here. This should probably be done by wrapping
-                # it with MethodType like above
-                # ignore typeerror since mypy does not allow setting a method dynamically
-                self.set_raw = Command(  # type: ignore[assignment]
+                set_raw_impl = Command(
                     arg_count=1, cmd=set_cmd, exec_str=exec_str_write
                 )
+            self._set_raw_impl = set_raw_impl
             self._settable = True
-            self.set = self._wrap_set(self.set_raw)
+            self.set = self._wrap_set(set_raw_impl)
 
         self._meta_attrs.extend(["label", "unit", "vals"])
 
@@ -458,6 +460,46 @@ class Parameter(
 
         self._docstring = docstring
         self.__doc__ = self._build__doc__()
+
+    def get_raw(self) -> ParamRawDataType:
+        """
+        Call the ``get_raw`` implementation generated from ``get_cmd``.
+
+        Subclasses may override this method instead of supplying a ``get_cmd``.
+        """
+        if self._get_raw_impl is None:
+            raise NotImplementedError
+        return self._get_raw_impl()
+
+    def set_raw(self, value: ParamRawDataType) -> Any:
+        """
+        Call the ``set_raw`` implementation generated from ``set_cmd``.
+
+        Returns what that implementation returns: the value for a parameter
+        without a ``set_cmd``, and the result of the command otherwise.
+        Subclasses may override this method instead of supplying a ``set_cmd``.
+        """
+        if self._set_raw_impl is None:
+            raise NotImplementedError
+        return self._set_raw_impl(value)
+
+    # ``get_raw`` and ``set_raw`` above only dispatch to the implementation
+    # generated from ``get_cmd``/``set_cmd``, so they do not count as
+    # implementing them. Only an override, e.g. in a subclass, does.
+
+    @property
+    def _implements_get_raw(self) -> bool:
+        return (
+            getattr(self.get_raw, "__func__", None) is not Parameter.get_raw
+            and super()._implements_get_raw
+        )
+
+    @property
+    def _implements_set_raw(self) -> bool:
+        return (
+            getattr(self.set_raw, "__func__", None) is not Parameter.set_raw
+            and super()._implements_set_raw
+        )
 
     def _build__doc__(self) -> str:
         if len(self.validators) == 0:
