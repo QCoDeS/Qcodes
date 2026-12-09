@@ -15,6 +15,7 @@ import pytest
 import xarray as xr
 from hypothesis import HealthCheck, given, settings
 from numpy.testing import assert_allclose, assert_array_equal
+from opentelemetry import trace
 from pytest import LogCaptureFixture
 
 import qcodes as qc
@@ -24,7 +25,7 @@ from qcodes.dataset.data_set_protocol import DataSetType
 from qcodes.dataset.descriptions.dependencies import FrozenInterDependencies_
 from qcodes.dataset.experiment_container import Experiment, new_experiment
 from qcodes.dataset.export_config import DataExportType
-from qcodes.dataset.measurements import Measurement
+from qcodes.dataset.measurements import DataSaver, Measurement
 from qcodes.dataset.sqlite.connection import atomic_transaction
 from qcodes.parameters import (
     DelegateParameter,
@@ -38,6 +39,8 @@ from qcodes.validators import Arrays, ComplexNumbers
 from tests.common import retry_until_does_not_throw
 
 if TYPE_CHECKING:
+    from unittest.mock import Mock
+
     from pytest import TempPathFactory
     from pytest_mock import MockerFixture
 
@@ -46,6 +49,185 @@ if TYPE_CHECKING:
         DummyChannelInstrument,
         DummyInstrument,
     )
+
+
+@pytest.fixture
+def measurement_span(mocker: MockerFixture) -> Mock:
+    span = mocker.create_autospec(trace.Span, instance=True)
+    mocker.patch("qcodes.dataset.measurements.TRACER.start_span", return_value=span)
+    return span
+
+
+@pytest.mark.parametrize("stage", ["enter_action", "snapshot", "prepare"])
+@pytest.mark.parametrize("exception_class", [RuntimeError, KeyboardInterrupt])
+def test_measurement_span_failed_entry(
+    experiment: Experiment,
+    mocker: MockerFixture,
+    measurement_span: Mock,
+    stage: str,
+    exception_class: type[BaseException],
+) -> None:
+    error = exception_class("entry failed")
+    station = Station()
+    meas = Measurement(exp=experiment, station=station)
+    meas.register_custom_parameter("value")
+    enter = mocker.create_autospec(
+        lambda: None, side_effect=error if stage == "enter_action" else None
+    )
+    exit_action = mocker.create_autospec(lambda: None)
+    meas.add_before_run(enter, ())
+    meas.add_after_run(exit_action, ())
+    snapshot = mocker.patch.object(
+        station,
+        "snapshot",
+        return_value={},
+        side_effect=error if stage == "snapshot" else None,
+    )
+    prepare = mocker.patch.object(
+        DataSet, "prepare", side_effect=error if stage == "prepare" else None
+    )
+    flush = mocker.patch.object(DataSaver, "flush_data_to_database")
+    complete = mocker.patch.object(DataSet, "mark_completed")
+    unsubscribe = mocker.patch.object(DataSet, "unsubscribe_all")
+    parent = trace.NonRecordingSpan(trace.INVALID_SPAN_CONTEXT)
+
+    with trace.use_span(parent):
+        with pytest.raises(exception_class) as caught, meas.run():
+            pytest.fail("Failed entry must not execute the measurement body")
+        assert caught.value is error
+        assert trace.get_current_span() is parent
+        measurement_span.end.assert_called_once_with()
+
+    enter.assert_called_once_with()
+    assert snapshot.call_count == (stage != "enter_action")
+    assert prepare.call_count == (stage == "prepare")
+    for cleanup in (flush, exit_action, complete, unsubscribe):
+        cleanup.assert_not_called()
+    measurement_span.set_attributes.assert_not_called()
+    assert (
+        measurement_span.set_status.call_args.args[0].status_code
+        is trace.StatusCode.ERROR
+    )
+    assert measurement_span.record_exception.call_count == isinstance(error, Exception)
+
+
+@pytest.mark.parametrize(
+    "stage", ["flush", "exit_action", "complete", "export", "unsubscribe", None]
+)
+@pytest.mark.parametrize("exception_class", [RuntimeError, KeyboardInterrupt])
+def test_measurement_span_exit_lifecycle(
+    experiment: Experiment,
+    mocker: MockerFixture,
+    measurement_span: Mock,
+    stage: str | None,
+    exception_class: type[BaseException],
+) -> None:
+    error = exception_class("exit failed")
+    body_error = ValueError("body failed")
+    meas = Measurement(exp=experiment)
+    meas.register_custom_parameter("value")
+    exit_action = mocker.create_autospec(lambda: None)
+    meas.add_after_run(exit_action, ())
+    later_exit_action = mocker.create_autospec(lambda: None)
+    meas.add_after_run(later_exit_action, ())
+    runner = meas.run()
+    parent = trace.NonRecordingSpan(trace.INVALID_SPAN_CONTEXT)
+    calls = mocker.Mock()
+
+    with trace.use_span(parent):
+        runner.__enter__()
+        assert trace.get_current_span() is measurement_span
+        measurement_span.end.assert_not_called()
+        flush = mocker.patch.object(runner.datasaver, "flush_data_to_database")
+        complete = mocker.patch.object(runner.ds, "mark_completed")
+        export = mocker.patch.object(runner.datasaver, "export_data")
+        unsubscribe = mocker.patch.object(runner.ds, "unsubscribe_all")
+        metadata = mocker.patch.object(runner.ds, "add_metadata")
+        mocker.patch(
+            "qcodes.dataset.measurements.get_data_export_automatic", return_value=True
+        )
+        steps = {
+            "flush": flush,
+            "exit_action": exit_action,
+            "later_exit_action": later_exit_action,
+            "metadata": metadata,
+            "complete": complete,
+            "export": export,
+            "unsubscribe": unsubscribe,
+        }
+        for name, step in steps.items():
+            calls.attach_mock(step, name)
+        calls.attach_mock(measurement_span.end, "end")
+        if stage is not None:
+            steps[stage].side_effect = error
+            with pytest.raises(exception_class) as caught:
+                runner.__exit__(ValueError, body_error, None)
+            assert caught.value is error
+        else:
+            runner.__exit__(None, None, None)
+        assert trace.get_current_span() is parent
+        measurement_span.end.assert_called_once_with()
+
+    expected = list(steps)
+    if stage is not None:
+        expected = expected[: expected.index(stage) + 1]
+        assert (
+            measurement_span.set_status.call_args.args[0].status_code
+            is trace.StatusCode.ERROR
+        )
+    else:
+        expected.remove("metadata")
+        measurement_span.set_status.assert_not_called()
+    assert [call[0] for call in calls.mock_calls] == [*expected, "end"]
+    flush.assert_called_once_with(block=True)
+    expected_exceptions: list[BaseException] = []
+    if "metadata" in expected:
+        expected_exceptions.append(body_error)
+    if stage is not None and isinstance(error, Exception):
+        expected_exceptions.append(error)
+    assert [
+        call.args[0] for call in measurement_span.record_exception.call_args_list
+    ] == expected_exceptions
+
+
+@pytest.mark.parametrize("exception_class", [RuntimeError, KeyboardInterrupt, None])
+def test_measurement_span_body_and_delayed_interrupt(
+    experiment: Experiment,
+    mocker: MockerFixture,
+    measurement_span: Mock,
+    exception_class: type[BaseException] | None,
+) -> None:
+    meas = Measurement(exp=experiment)
+    meas.register_custom_parameter("value")
+    parent = trace.NonRecordingSpan(trace.INVALID_SPAN_CONTEXT)
+    if exception_class is None:
+        error = KeyboardInterrupt("deferred interruption")
+        delayed_interrupt = mocker.patch(
+            "qcodes.dataset.measurements.DelayedKeyboardInterrupt", autospec=True
+        ).return_value
+        delayed_interrupt.__exit__.side_effect = error
+    else:
+        error = exception_class("body failed")
+
+    with trace.use_span(parent):
+        with (  # noqa: PT012
+            pytest.raises(type(error)) as caught,
+            meas.run() as datasaver,
+        ):
+            if exception_class is not None:
+                raise error
+        assert caught.value is error
+        assert trace.get_current_span() is parent
+        measurement_span.end.assert_called_once_with()
+        assert (
+            measurement_span.set_status.call_args.args[0].status_code
+            is trace.StatusCode.ERROR
+        )
+    assert datasaver.dataset.completed
+    if isinstance(error, Exception):
+        measurement_span.record_exception.assert_called_once_with(error)
+    else:
+        measurement_span.record_exception.assert_not_called()
 
 
 def test_log_messages(

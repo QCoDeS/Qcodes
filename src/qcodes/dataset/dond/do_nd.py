@@ -799,9 +799,12 @@ def dond(
             ExitStack() as stack,
             params_meas_caller as call_params_meas,
         ):
+            parent_span = trace.get_current_span()
             datasavers = [
                 stack.enter_context(
-                    group.measurement_cxt.run(in_memory_cache=in_memory_cache)
+                    group.measurement_cxt.run(
+                        in_memory_cache=in_memory_cache, parent_span=parent_span
+                    )
                 )
                 for group in measurements.groups
             ]
