@@ -63,7 +63,7 @@ class AlazarTechATS(Instrument):
 
     # get_idn below also returns integers, so IDN does too. This is as
     # incompatible with Instrument as the override of get_idn itself.
-    IDN: Parameter[dict[str, str | int | None], Self]  # type: ignore[assignment]
+    IDN: Parameter[dict[str, str | int | None], Self]  # type: ignore[assignment]  # ty: ignore[incompatible-attribute-override]
     """
     Standard IDN parameter. Unlike for most instruments, some of the values
     returned by :meth:`get_idn` are integers.
