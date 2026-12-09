@@ -985,7 +985,7 @@ class DataSet(BaseDataSet):
 
     def get_parameter_data(
         self,
-        *params: str | ParamSpec | ParameterBase,
+        *params: str | ParamSpecBase | ParameterBase,
         start: int | None = None,
         end: int | None = None,
         callback: Callable[[float], None] | None = None,
@@ -1320,7 +1320,11 @@ class DataSet(BaseDataSet):
 
     def subscribe(
         self,
-        callback: Callable[[Any, int, Any | None], None],
+        # ``Callable[..., None]`` rather than a three argument callable because
+        # ``callback_kwargs`` below is bound onto the callback with
+        # ``functools.partial``, so it may take further keyword arguments. This
+        # matches how ``_Subscriber`` types the same callback.
+        callback: Callable[..., None],
         min_wait: int = 0,
         min_count: int = 1,
         state: Any | None = None,
@@ -1643,42 +1647,6 @@ class DataSet(BaseDataSet):
                 {p.name: flat_results[p.name][ind] for p in all_params}
                 for ind in range(N)
             ]
-
-        return res_list
-
-    @staticmethod
-    def _finalize_res_dict_standalones(
-        result_dict: Mapping[ParamSpecBase, npt.NDArray],
-    ) -> list[dict[str, VALUE]]:
-        """
-        Massage all standalone parameters into the correct shape
-        """
-        res_list: list[dict[str, VALUE]] = []
-        for param, value in result_dict.items():
-            if param.type == "text":
-                if value.shape:
-                    new_res: list[dict[str, VALUE]] = [
-                        {param.name: str(val)} for val in value
-                    ]
-                    res_list += new_res
-                else:
-                    new_res = [{param.name: str(value)}]
-                    res_list += new_res
-            elif param.type == "numeric":
-                if value.shape:
-                    res_list += [{param.name: number} for number in value]
-                else:
-                    new_res = [{param.name: float(value)}]
-                    res_list += new_res
-            elif param.type == "complex":
-                if value.shape:
-                    res_list += [{param.name: number} for number in value]
-                else:
-                    new_res = [{param.name: complex(value)}]
-                    res_list += new_res
-            else:
-                new_res = [{param.name: value}]
-                res_list += new_res
 
         return res_list
 

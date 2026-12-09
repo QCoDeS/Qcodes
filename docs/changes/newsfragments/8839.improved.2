@@ -1,0 +1,4 @@
+``get_parameter_data`` of :class:`.DataSetProtocol`, :class:`.DataSet` and
+:class:`.DataSetInMem` is now typed as accepting any :class:`.ParamSpecBase`, not
+only a :class:`.ParamSpec`, alongside parameter names and QCoDeS parameters. Only
+the name of each parameter is used, so this already worked at runtime.
