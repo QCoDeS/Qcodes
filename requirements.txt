@@ -445,7 +445,7 @@ types-jsonschema==4.26.0.20261006
     # via qcodes (pyproject.toml)
 types-networkx==3.6.1.20261126
     # via qcodes (pyproject.toml)
-types-pywin32==312.0.0.20261122
+types-pywin32==312.0.0.20261202
     # via qcodes (pyproject.toml)
 types-requests==2.33.0.20261030
     # via qcodes (pyproject.toml)
