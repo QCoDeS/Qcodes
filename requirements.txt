@@ -106,7 +106,7 @@ imagesize==2.0.1
     #   sphinx-favicon
 iniconfig==2.3.1
     # via pytest
-intersphinx-registry==0.2611.10
+intersphinx-registry==0.2612.2
     # via qcodes (pyproject.toml)
 ipykernel==7.4.0
     # via
