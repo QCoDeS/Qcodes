@@ -170,6 +170,8 @@ def test_snapshot_timestamp_for_valid_cache_depends_on_cache_update(
         s = p.snapshot()
 
     ts = datetime.fromisoformat(s["ts"])
+    # the snapshot timestamp includes its UTC offset, so it can be compared to tu
+    assert ts.tzinfo is not None
     tu_up_to_seconds = tu.replace(microsecond=0)
 
     effective = "Only_invalid" if update is NOT_PASSED else update
@@ -211,6 +213,8 @@ def test_snapshot_timestamp_for_invalid_cache_depends_only_on_snapshot_flags(
 
     if cache_gets_updated_on_snapshot_call:
         ts = datetime.fromisoformat(s["ts"])
+        # the snapshot timestamp includes its UTC offset, so it can be compared to tu
+        assert ts.tzinfo is not None
         assert tu is not None
         tu_up_to_seconds = tu.replace(microsecond=0)
         assert ts >= tu_up_to_seconds
