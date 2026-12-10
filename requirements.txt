@@ -253,7 +253,7 @@ pandas==3.1.2
     #   qcodes
     #   qcodes-loop
     #   xarray
-pandas-stubs==3.1.0.261029
+pandas-stubs==3.1.2.261202
     # via qcodes (pyproject.toml)
 pandocfilters==1.5.1
     # via nbconvert
