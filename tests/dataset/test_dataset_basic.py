@@ -261,18 +261,18 @@ def test_set_interdependencies_override_is_deprecated() -> None:
 
     match = "The `override` argument of `DataSet.set_interdependencies` is deprecated"
     with pytest.warns(QCoDeSDeprecationWarning, match=match):
-        ds.set_interdependencies(idps, override=True)  # pyright: ignore[reportDeprecated]
+        ds.set_interdependencies(idps, override=True)  # pyright: ignore[reportDeprecated]  # ty: ignore[deprecated]
     assert isinstance(ds.description.interdeps, FrozenInterDependencies_)
     assert ds.description.interdeps == idps
 
     with pytest.warns(QCoDeSDeprecationWarning, match=match):
-        ds.set_interdependencies(idps, None, True)  # pyright: ignore[reportDeprecated]
+        ds.set_interdependencies(idps, None, True)  # pyright: ignore[reportDeprecated]  # ty: ignore[deprecated]
 
     with (
         pytest.warns(QCoDeSDeprecationWarning, match=match),
         pytest.raises(RuntimeError, match="has been started"),
     ):
-        ds.set_interdependencies(idps, override=False)  # pyright: ignore[reportDeprecated]
+        ds.set_interdependencies(idps, override=False)  # pyright: ignore[reportDeprecated]  # ty: ignore[deprecated]
 
 
 @pytest.mark.usefixtures("experiment")
@@ -411,7 +411,7 @@ def test_create_dataset_from_non_existing_run_id(
         ValueError,
         match=f"Run with run_id {non_existing_run_id} does not exist in the database",
     ):
-        _ = DataSet(run_id=non_existing_run_id)  # pyright: ignore[reportArgumentType]
+        _ = DataSet(run_id=non_existing_run_id)  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
 
 
 def test_create_dataset_pass_both_connection_and_path_to_db(
@@ -448,7 +448,7 @@ def test_load_by_id_for_none() -> None:
     with pytest.raises(
         ValueError, match=re.escape("run_id has to be a positive integer, not None.")
     ):
-        _ = load_by_id(None)  # type: ignore[arg-type]
+        _ = load_by_id(None)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 
 
 @settings(deadline=None, max_examples=6)
@@ -700,7 +700,7 @@ def test_load_by_counter_for_nonexisting_counter(
 ) -> None:
     exp_id = 1
     with pytest.raises(RuntimeError, match="Expected one row"):
-        _ = load_by_counter(exp_id, nonexisting_counter)  # pyright: ignore[reportArgumentType]
+        _ = load_by_counter(exp_id, nonexisting_counter)  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.usefixtures("empty_temp_db")
@@ -709,7 +709,7 @@ def test_load_by_counter_for_nonexisting_experiment(
     nonexisting_exp_id: int | None,
 ) -> None:
     with pytest.raises(RuntimeError, match="Expected one row"):
-        _ = load_by_counter(nonexisting_exp_id, 1)  # pyright: ignore[reportArgumentType]
+        _ = load_by_counter(nonexisting_exp_id, 1)  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.usefixtures("empty_temp_db")
@@ -972,7 +972,7 @@ def test_parent_dataset_links_invalid_input() -> None:
 
     match = re.escape("Invalid input. Did not receive a list of Links")
     with pytest.raises(ValueError, match=match):
-        ds.parent_dataset_links = [ds.guid]  # type: ignore[list-item]
+        ds.parent_dataset_links = [ds.guid]  # type: ignore[list-item]  # ty: ignore[invalid-assignment]
 
     match = re.escape(
         "Invalid input. All links must point to this dataset. "
