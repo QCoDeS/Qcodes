@@ -417,7 +417,7 @@ toolz==1.2.0
     # via
     #   dask
     #   partd
-tornado==6.6.1
+tornado==6.6.2
     # via
     #   ipykernel
     #   jupyter-client
