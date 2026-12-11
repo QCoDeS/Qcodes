@@ -1,0 +1,1012 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" sizes="310x346" href="../_static/qcodes_favicon.png"><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="QCoDeS 0.63.0 (2026-11-11)" href="0.63.0.html"><link rel="prev" title="Changelogs" href="index.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>QCoDeS [UNRELEASED DRAFT] (2026-12-11) - QCoDeS 0.64.0.dev425 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">QCoDeS 0.64.0.dev425 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">QCoDeS 0.64.0.dev425 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../start/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/basic_examples/15_minutes_to_QCoDeS.html">15 minutes to QCoDeS</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../examples/index.html">Examples of using QCoDeS</a><input aria-label="Toggle navigation of Examples of using QCoDeS" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/basic_examples/index.html">Basic examples</a><input aria-label="Toggle navigation of Basic examples" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/basic_examples/15_minutes_to_QCoDeS.html">15 minutes to QCoDeS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/basic_examples/Configuring_QCoDeS.html">QCoDeS config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/basic_examples/Station.html">Station</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/Parameters/index.html">Parameters</a><input aria-label="Toggle navigation of Parameters" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Complex_Parameters.html">Complex Numbers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Legacy_Parameters.html">Legacy parameter examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/MultiParameter.html">MultiParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Parameter-With-Setpoints-defined-on-a-different-instrument.html">ParameterWithSetpoints with setpoints defined on another instrument.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Parameter_defined_InterDependencies.html">Parameter-defined InterDependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Parameter_defined_InterDependencies.html#ControllingParameter-Example">ControllingParameter Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Parameters.html">Parameters in QCoDeS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Recording_Parameter_Access.html">Recording parameter access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Scaled_Parameter.html">ScaledParameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/Parameters/Simple-Example-of-ParameterWithSetpoints.html">Simple Example of ParameterWithSetpoints</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/DataSet/index.html">DataSet</a><input aria-label="Toggle navigation of DataSet" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Accessing-data-in-DataSet.html">Accessing data in a DataSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Benchmarking.html">Dataset Benchmarking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/DataSet-class-walkthrough.html">DataSet class walkthrough</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Database.html">Databases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Datasaver_Builder.html">Using <code class="docutils literal notranslate"><span class="pre">datasaver_builder</span></code> and <code class="docutils literal notranslate"><span class="pre">dond_into</span></code> to streamline measurements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Dataset_Performance.html">DataSet Performance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Exporting-data-to-other-file-formats.html">Exporting QCoDes Datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Extracting-runs-from-one-DB-file-to-another.html">Extracting runs from one DB file to another</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/InMemoryDataSet.html">In memory dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Linking%20to%20parent%20datasets.html">Linking to parent datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Measuring%20X%20as%20a%20function%20of%20time.html">Measuring X as a function of time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Offline%20Plotting%20Tutorial.html">Offline Plotting Tutorial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Offline%20plotting%20with%20categorical%20data.html">Offline plotting with categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Offline%20plotting%20with%20complex%20data.html">Offline plotting with complex data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Paramtypes%20explained.html">Paramtypes explained</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Pedestrian%20example%20of%20subscribing%20to%20a%20DataSet.html">Pedestrian example of subscribing to a DataSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Performing-measurements-using-qcodes-parameters-and-dataset.html">Performing measurements using QCoDeS parameters and DataSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Saving_data_in_the_background.html">Saving data in the background</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/The-Experiment-Container.html">The Experiment Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Threaded%20data%20acquisition.html">Threaded data acquisition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Using_doNd_functions_in_comparison_to_Measurement_context_manager_for_performing_measurements.html">Using doNd functions in comparison to Measurement context manager for performing measurements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Using_register_name.html">Using the <code class="docutils literal notranslate"><span class="pre">register_name</span></code> kwarg to select how a parameter is saved to a dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Working%20with%20snapshots.html">Working with snapshots</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Working-With-Pandas-and-XArray.html">Working with Pandas and XArray</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/import-data-from-legacy-dat-files.html">Importing data from legacy .dat files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/subscriber%20json%20exporter.html">Subscriber with JSON export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Real_instruments/Example%20Measurements%20with%20Real%20Instruments.html">Example Measurements with Real Instruments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Cache/read_data_from_cache.html">Read data from cache</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/DataSet/Cache/write_for_caching.html">Write data to cache</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/plotting/index.html">Plotting</a><input aria-label="Toggle navigation of Plotting" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/plotting/How-to-use-Plottr-with-QCoDeS-for-live-plotting.html">How to use Plottr with QCoDeS for live plotting?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/plotting/auto_color_scale.html">Auto Color Scale</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/driver_examples/index.html">Drivers</a><input aria-label="Toggle navigation of Drivers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20Example%20with%20Keysight%20E4980A%20LCR%20meter.html">QCoDeS Example with Keysight E4980A LCR meter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20Example%20with%20Yokogawa%20GS200%20and%20Keithley%207510.html">QCoDeS Example with Yokogawa GS200 and Keithley 7510 Multimeter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20example%20with%20Aim%20TTi%20PL601-P.html">QCoDeS example with Aim TTi PL601-P</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20example%20with%20CopperMountain_M5065.html">Example with Copper Mountain Model M5065 Vector Network Analyzer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20example%20with%20DelegateInstrument.html">Qcodes example with DelegateInstrument driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20example%20with%20Galil%20DMC4133%20Controller.html">QCoDeS example with Galil DMC4133 Controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20example%20with%20InstrumentGroup%20and%20DelegateInstrument.html">Qcodes example with InstrumentGroup driver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCoDeS%20example%20with%20Keithley%203706A%20System%20Switch.html">QCoDeS example with Keithley 3706A System Switch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCodes%20example%20with%20Keithley%20S46.html">QCoDeS Example with Tektronix Keithley S46</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCodes%20example%20with%20Rigol%20DG1062.html">QCoDeS Example with the Rigol DG 1062 Instrument</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/QCodes%20example%20with%20Tektronix%20DPO%2072004C.html">QCoDeS example with Textronix DPO 7200xx scopes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20AMI430.html">QCoDeS Example with AMI430</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Agilent%2034400A.html">QCoDeS Example with Agilent 34400A</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Alazar%20ATS9360.html">QCoDeS Example with Alazar ATS 9360</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Basel%20SP983c%20Preamp.html">Qcodes example with Basel SP983c Preamp and its Remote SP983a</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Cryomagnetics%20TM-620.html">Cryomagnetics TM-620 QCoDeS Driver Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Cryomagnetics4G.html">Cryomagnetics 4G QCoDeS Driver Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20DynaCool%20PPMS.html">QCoDeS Example with DynaCool PPMS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20HP8753D.html">QCoDeS Example with HP8753D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Ithaco.html">QCoDeS Example with Itacho</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keithley%202600.html">QCoDeS Example with with Keithley 2600 series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keithley%207510.html">QCoDeS Example with Tektronix Keithley 7510 Multimeter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%2033500B.html">QCoDeS Example with Keysight 33500B</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%20344xxA.html">QCoDeS Example with Keysight 344xxA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%2034980A%20Switch%20Mainframe%20and%20Modules.html">QCoDeS Example with Keysight 34980A Multifunction Switch / Measure Mainframe and Modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%20B1500%20Parameter%20Analyzer.html">Qcodes example with Keysight B1500 Semiconductor Parameter Analyzer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%20B2200%20Series%20Femto%20Leakage%20Switch%20Matrix.html">QCoDeS Example with Keysight B2200 Series Femto Leakage Switch Matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%20Infiniium%20Oscilloscope.html">QCoDeS Example with Keysight Infiniium Oscilloscopes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%20N9030B.html">Qcodes example with Keysight N9030B</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Keysight%20Network%20Analyzer.html">QCoDeS Example with Keysight Network Analyzers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Lakeshore%20325.html">QCoDeS Example with Lakeshore 325</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Lakeshore%20336%20or%20372%20-%20Bluefors%20T%20control.html">QCoDeS Example with the Lakeshore Model 372 to Control the Temperature of the Bluefors Fridge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Minicircuits%20Switch%20boxes%20%28USB-XSPDT%29.html">QCoDeS Example with Minicircuits Switch Boxes Controlled via USB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Oxford%20Mercury%20iPS.html">QCoDeS Example with Mercury iPS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Oxford%20Triton.html">QCoDeS Example with Oxford Triton</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20QDev_QDac.html">QCoDeS Example with QDac_channels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Rigol%20DP832.html">QCoDeS Example with Rigol DP832 Power Supply</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Rigol%20DS1074Z.html">QCoDeS Example with the Rigol DS 1074 Z oscilloscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Rohde%20Schwarz%20RTO%201000%20series%20Oscilloscope.html">QCoDeS Example with Rohde Schwarz RTO 1000 Series Oscilloscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Rohde%20Schwarz%20SGS100A.html">QCoDeS Example with Rohde Schwarz SGS100A RF source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Rohde%20Schwarz%20ZNB.html">QCoDeS Example with Rohde Schwarz ZNB20/8</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Stahl.html">QCoDeS Example with the Stahl Bias Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Stanford%20SR830.html">QCoDeS Example with Stanford SR830</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Stanford%20SR86x%20with%20buffered%20readout.html">QCoDeS Example with Standford Research SR86x Lock-in Amplifier with Buffered Readout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Tektronix%20AWG5014C.html">QCoDeS Example with Tektronix AWG5014</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Tektronix%20AWG70002A.html">QCoDeS Example with Tektronix AWG70002A</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Tektronix%20TPS2012.html">QCoDeS Example with Tektronix TPS2012</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20Yokogawa%20GS2xx.html">QCoDeS Example with Yokogawa GS200/GS210</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%20example%20with%20keithley%202450.html">QCoDeS Example with Tektronix Keithley 2450 Source Meter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes%2Bbroadbean%20example%20with%20Tektronix%20AWG5208.html">QCoDeS+Broadbean Example with Tektronix AWG5208</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes-example-with-Signal-Hound-USB-SA124B.html">QCoDeS Example with Signal Hound USB-SA124B</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/driver_examples/Qcodes-example-with-Signal-Hound-USB-SA124B-ParameterWithSetpoints.html">QCoDeS Example with Signal Hound USB-SA124B ParameterWithSetpoints</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/writing_drivers/index.html">Writing Drivers</a><input aria-label="Toggle navigation of Writing Drivers" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/writing_drivers/A-ParameterWithSetpoints-Example-with-Dual-Setpoints.html">A ParameterWithSetpoints Example with Dual Setpoints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/writing_drivers/Creating-Instrument-Drivers.html">Creating QCoDeS instrument drivers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/writing_drivers/Creating-Simulated-PyVISA-Instruments.html">Creating Simulated PyVISA Instruments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/writing_drivers/Instruments.html">Instrument</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/writing_drivers/abstract_instruments.html">Abstract Instruments and parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/writing_drivers/abstract_instruments.html#Working-subclass">Working subclass</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../examples/logging/index.html">Logging</a><input aria-label="Toggle navigation of Logging" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples/logging/logfile_parsing.html">Logfile parsing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../examples/logging/logging_example.html">Logging</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../community/index.html">Community Guide</a><input aria-label="Toggle navigation of Community Guide" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../community/install.html">Source Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../community/contributing.html">Contributing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../community/related_projects.html">Related Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../community/objects.html">Object Hierarchy</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dataset/index.html">DataSet</a><input aria-label="Toggle navigation of DataSet" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/introduction.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/spec.html">DataSet Specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/dataset_design.html">Dataset Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataset/interdependentparams.html">Interdependent Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">QCoDes API documentation</a><input aria-label="Toggle navigation of QCoDes API documentation" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/calibrations/index.html">qcodes.calibrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/configuration/index.html">qcodes.configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/dataset/index.html">qcodes.dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/extensions/index.html">qcodes.extensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/instrument/index.html">qcodes.instrument</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/interactive_widget.html">qcodes.interactive_widget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/logger/index.html">qcodes.logger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/math_utils/index.html">qcodes.math_utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/metadatable/index.html">qcodes.metadatable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/monitor/index.html">qcodes.monitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/parameters/index.html">qcodes.parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plotting/index.html">qcodes.plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/station.html">qcodes.station</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils/index.html">qcodes.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/validators/index.html">qcodes.validators</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../drivers_api/index.html">Instrument Drivers</a><input aria-label="Toggle navigation of Instrument Drivers" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Agilent.html">Agilent Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/AimTTi.html">AimTTi Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/AlazarTech.html">Alazar Tech Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/American_magnetics.html">American Magnetics Inc Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Basel.html">Basel Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/CryoMagnetics.html">Cryomagnetics Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Galil.html">Galil Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/HP.html">Hewlett Packard Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Harvard.html">Harvard Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Ithaco.html">Ithaco Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Keithley.html">Keithley Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Keysight.html">Keysight Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Lakeshore.html">Lakeshore Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Minicircuits.html">MiniCircuits Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Oxford.html">Oxford Instruments Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/QDev.html">QDev Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/QuantumDesign.html">Quantum Design Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Rigol.html">Rigol Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/RohdeSchwarz.html">Rohde &amp; Schwarz Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/SRS.html">Stanford Research Systems Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/SignalHound.html">Signal Hound Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Stahl.html">Stahl Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Tektronix.html">Tektronix Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Weinschel.html">Weinschel Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Yokogawa.html">Yokogawa Drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../drivers_api/Zhinst.html">Zurich Instruments Drivers</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Changelogs</a><input aria-label="Toggle navigation of Changelogs" checked="" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Unreleased</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.63.0.html">0.63.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.62.0.html">0.62.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.61.1.html">0.61.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.61.0.html">0.61.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.60.0.html">0.60.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.59.0.html">0.59.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.58.0.html">0.58.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.57.0.html">0.57.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.56.0.html">0.56.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.55.0.html">0.55.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.54.4.html">0.54.4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.54.3.html">0.54.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.54.1.html">0.54.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.54.0.html">0.54.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.53.0.html">0.53.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.52.0.html">0.52.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.51.0.html">0.51.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.50.1.html">0.50.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.50.0.html">0.50.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.49.0.html">0.49.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.48.0.html">0.48.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.47.0.html">0.47.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.46.0.html">0.46.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.45.0.html">0.45.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.44.1.html">0.44.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.44.0.html">0.44.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.43.0.html">0.43.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.42.1.html">0.42.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.42.0.html">0.42.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.41.1.html">0.41.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.41.0.html">0.41.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.40.0.html">0.40.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.39.1.html">0.39.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.39.0.html">0.39.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.38.1.html">0.38.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.38.0.html">0.38.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.37.0.html">0.37.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.36.1.html">0.36.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.36.0.html">0.36.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.35.2.html">0.35.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.35.1.html">0.35.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.35.0.html">0.35.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.35.0b1.html">0.35.0b1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.34.1.html">0.34.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.34.0.html">0.34.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.33.0.html">0.33.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.32.0.html">0.32.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.31.0.html">0.31.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.30.1.html">0.30.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.30.0.html">0.30.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.29.1.html">0.29.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.29.0.html">0.29.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.28.0.html">0.28.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.27.0.html">0.27.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.26.0.html">0.26.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.25.0.html">0.25.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.24.0.html">0.24.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.23.0.html">0.23.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.22.0.html">0.22.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.21.0.html">0.21.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.20.1.html">0.20.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.20.0.html">0.20.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.19.2.html">0.19.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.19.1.html">0.19.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.19.0.html">0.19.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.18.0.html">0.18.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.17.0.html">0.17.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.16.0.html">0.16.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.15.0.html">0.15.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.15.0a1.html">0.15.0a1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.14.0.html">0.14.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.13.0.html">0.13.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.12.1.html">0.12.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.12.0.html">0.12.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.11.0.html">0.11.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.10.0.html">0.10.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.9.0.html">0.9.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.8.1.html">0.8.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.8.0.html">0.8.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.7.0.html">0.7.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.6.0.html">0.6.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.5.2.html">0.5.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.5.1.html">0.5.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.5.0.html">0.5.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.4.0.html">0.4.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.3.0.html">0.3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.2.1.html">0.2.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.2.0.html">0.2.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.11.html">0.1.11</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.10.html">0.1.10</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.9.html">0.1.9</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.7.html">0.1.7</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.6.html">0.1.6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.5.html">0.1.5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.4.html">0.1.4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.3.html">0.1.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.2.html">0.1.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0.1.0.html">0.1.0</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../help.html">Get Help</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/changes/unreleased.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="qcodes-unreleased-draft-2026-12-11">
+<h1>QCoDeS [UNRELEASED DRAFT] (2026-12-11)<a class="headerlink" href="#qcodes-unreleased-draft-2026-12-11" title="Link to this heading">¶</a></h1>
+<section id="breaking-changes">
+<h2>Breaking Changes:<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">InstrumentBase.add_parameter</span></code> is now typed with overloads. Calling it without a
+<code class="docutils literal notranslate"><span class="pre">parameter_class</span></code> is typed as returning a <code class="docutils literal notranslate"><span class="pre">Parameter[Any,</span> <span class="pre">Any]</span></code>, so the result can be
+assigned to an attribute annotated with a more specific <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> type. Calling it with a
+<code class="docutils literal notranslate"><span class="pre">parameter_class</span></code> is typed as returning an instance of that class. As a result, the
+<code class="docutils literal notranslate"><span class="pre">TParameter</span></code> <code class="docutils literal notranslate"><span class="pre">TypeVar</span></code> in <code class="docutils literal notranslate"><span class="pre">qcodes.instrument.instrument_base</span></code> is no longer used and has
+been deprecated. Importing it emits a <code class="docutils literal notranslate"><span class="pre">QCoDeSDeprecationWarning</span></code>, and it will be removed in a
+future version. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8573">#8573</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GalilDMC4133Controller.absolute_position</span></code> is now read-only. Setting it previously only
+updated the cached value without moving the motors, and now raises an error. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8677">#8677</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">open</span></code> and <code class="docutils literal notranslate"><span class="pre">short</span></code> parameters of <code class="docutils literal notranslate"><span class="pre">KeysightE4980ACorrection</span></code> have been replaced by
+methods of the same name. Both were command-only parameters, so calling them without an
+argument, e.g. <code class="docutils literal notranslate"><span class="pre">meter.correction.open()</span></code> as in the example notebook, only returned the cached
+value and did not execute the OPEN or SHORT correction. Calling them like this now sends the
+command. Code that passed a value to them, e.g. <code class="docutils literal notranslate"><span class="pre">meter.correction.open(None)</span></code>, must drop the
+argument, and they are no longer part of the instrument’s parameters or snapshot. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8695">#8695</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">cutoff_lo</span></code> (high-pass) and <code class="docutils literal notranslate"><span class="pre">cutoff_hi</span></code> (low-pass) parameters of the virtual <code class="docutils literal notranslate"><span class="pre">SR560</span></code>
+driver now only accept the filter cutoffs that the instrument has: <code class="docutils literal notranslate"><span class="pre">cutoff_lo</span></code> accepts
+<code class="docutils literal notranslate"><span class="pre">&quot;DC&quot;</span></code> and 0.03 Hz to 10 kHz, and <code class="docutils literal notranslate"><span class="pre">cutoff_hi</span></code> 0.03 Hz to 1 MHz. Previously <code class="docutils literal notranslate"><span class="pre">cutoff_lo</span></code>
+also accepted 30 kHz to 1 MHz, and <code class="docutils literal notranslate"><span class="pre">cutoff_hi</span></code> accepted <code class="docutils literal notranslate"><span class="pre">&quot;DC&quot;</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SR86x.external_reference_trigger_input_resistance</span></code> now returns <code class="docutils literal notranslate"><span class="pre">&quot;50OHMS&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;1MEG&quot;</span></code>
+instead of <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>. Setting it to <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code> still works at runtime, but type
+checkers now reject it since the parameter is annotated as <code class="docutils literal notranslate"><span class="pre">Parameter[str,</span> <span class="pre">Self]</span></code>; set it to
+<code class="docutils literal notranslate"><span class="pre">&quot;50&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;50OHMS&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;1M&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;1MEG&quot;</span></code> instead. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8696">#8696</a>)</p>
+</li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">current</span></code>, <code class="docutils literal notranslate"><span class="pre">current_range</span></code> and <code class="docutils literal notranslate"><span class="pre">current_limit</span></code> parameters of the <code class="docutils literal notranslate"><span class="pre">YokogawaGS200</span></code>,
+and its <code class="docutils literal notranslate"><span class="pre">measure</span></code> parameter in voltage source mode, now use the unit <code class="docutils literal notranslate"><span class="pre">A</span></code> instead of <code class="docutils literal notranslate"><span class="pre">I</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">ramp_rate</span></code> and <code class="docutils literal notranslate"><span class="pre">ramp_step</span></code> parameters now start with the units <code class="docutils literal notranslate"><span class="pre">A/s</span></code> and <code class="docutils literal notranslate"><span class="pre">A</span></code>
+instead of <code class="docutils literal notranslate"><span class="pre">V/s</span></code> and <code class="docutils literal notranslate"><span class="pre">V</span></code> if the instrument is in current source mode when connecting, as
+they already did after changing the source mode.</p>
+<p><code class="docutils literal notranslate"><span class="pre">YokogawaGS200Monitor.delay</span></code> (<code class="docutils literal notranslate"><span class="pre">measure.delay</span></code>) is now in seconds, the unit the instrument
+uses, instead of ms. The value was already sent to the instrument unconverted, so
+<code class="docutils literal notranslate"><span class="pre">delay(500)</span></code> set a delay of 500 s despite the <code class="docutils literal notranslate"><span class="pre">ms</span></code> unit. The parameter now accepts values
+from 0 to 999.999 s in steps of 1 ms, e.g. <code class="docutils literal notranslate"><span class="pre">delay(0.5)</span></code> for 500 ms, and returns the delay
+as a <code class="docutils literal notranslate"><span class="pre">float</span></code> in seconds instead of an <code class="docutils literal notranslate"><span class="pre">int</span></code> rounded to whole seconds. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8697">#8697</a>)</p>
+</li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">InterDependencies_</span></code> of a <code class="docutils literal notranslate"><span class="pre">DataSet</span></code> or <code class="docutils literal notranslate"><span class="pre">DataSetInMem</span></code> are now frozen once the
+dataset has been started, also after the measurement has completed and when loading a
+started dataset, since the parameters of a dataset can not change at that point.
+<code class="docutils literal notranslate"><span class="pre">dataset.description.interdeps</span></code> is therefore a <code class="docutils literal notranslate"><span class="pre">FrozenInterDependencies_</span></code> for such
+datasets and modifying it in place raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. Methods that return a new
+object such as <code class="docutils literal notranslate"><span class="pre">extend</span></code> and <code class="docutils literal notranslate"><span class="pre">remove</span></code> continue to work, and <code class="docutils literal notranslate"><span class="pre">FrozenInterDependencies_</span></code>
+now compares equal to an <code class="docutils literal notranslate"><span class="pre">InterDependencies_</span></code> with the same parameters. As a consequence,
+running a <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> without any registered parameters raises
+<code class="docutils literal notranslate"><span class="pre">RuntimeError(&quot;No</span> <span class="pre">parameters</span> <span class="pre">supplied&quot;)</span></code> again. Since QCoDeS 0.55.0 this check had
+silently stopped working and such a measurement would start a dataset without parameters.
+The <code class="docutils literal notranslate"><span class="pre">override</span></code> argument of <code class="docutils literal notranslate"><span class="pre">DataSet.set_interdependencies</span></code> is deprecated, since the
+interdependencies of a started dataset are fixed and <code class="docutils literal notranslate"><span class="pre">override</span></code> never updated the run
+description stored in the database. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8726">#8726</a>)</p></li>
+</ul>
+</section>
+<section id="improved">
+<h2>Improved:<a class="headerlink" href="#improved" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">full_name</span></code> of an instrument, instrument module, <code class="docutils literal notranslate"><span class="pre">ChannelTuple</span></code> or parameter, and
+thereby the <code class="docutils literal notranslate"><span class="pre">name</span></code> of an instrument, is now cached on first access. Resolving these names
+walked up the chain of parent instruments on every access, which was a significant part of the
+time spent taking a snapshot of a station, e.g. at the start of every measurement. Taking a
+snapshot of a station with a few thousand parameters on nested instrument modules is now around
+25% faster. The name is only cached if it is built by the default implementations of
+<code class="docutils literal notranslate"><span class="pre">name_parts</span></code> and <code class="docutils literal notranslate"><span class="pre">short_name</span></code> of the component and all its parents, since these only depend
+on attributes set when the component is created. Components where any of these are overridden,
+and therefore may change name after creation, still compute <code class="docutils literal notranslate"><span class="pre">full_name</span></code> on every access. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/7706">#7706</a>)</p></li>
+<li><p>Datasets exported to NetCDF can now be compressed using the deflate (gzip) compression
+built into NetCDF4/HDF5. Depending on the data this reduces the size of the exported
+files by a factor of roughly 1.3 to 3.3 with no measurable slowdown of the export, and
+no loss of precision since the compression is lossless. Compressed files remain regular
+NetCDF files that can be read by any NetCDF client without any special handling.</p>
+<p>Compression is disabled by default for now and can be enabled with the new
+<code class="docutils literal notranslate"><span class="pre">qcodes.config.dataset.export_netcdf_compression_level</span></code> config option, which sets the
+compression level between <code class="docutils literal notranslate"><span class="pre">0</span></code> (uncompressed, the default) and <code class="docutils literal notranslate"><span class="pre">9</span></code>. A level of <code class="docutils literal notranslate"><span class="pre">4</span></code>
+is recommended since higher levels are significantly slower while giving almost no
+additional size reduction. We plan to enable compression by default in a future
+release, so please try it out and let us know about any problems. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8367">#8367</a>)</p>
+</li>
+<li><p>Repeated calls to <code class="docutils literal notranslate"><span class="pre">get_parameter_data</span></code> on a started <code class="docutils literal notranslate"><span class="pre">DataSet</span></code>, and to methods built on it
+such as <code class="docutils literal notranslate"><span class="pre">to_pandas_dataframe</span></code> and <code class="docutils literal notranslate"><span class="pre">to_xarray_dataset</span></code>, are now faster as the run description
+held by the dataset is used rather than reading and parsing it from the database on every call.
+Calling <code class="docutils literal notranslate"><span class="pre">get_parameter_data</span></code> on a <code class="docutils literal notranslate"><span class="pre">DataSet</span></code> that has not been started now returns empty
+arrays for its parameters rather than raising a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>.
+A <code class="docutils literal notranslate"><span class="pre">RunDescriber</span></code> now holds a copy of the shapes it is created with, so changing the shapes
+mapping passed to <code class="docutils literal notranslate"><span class="pre">Measurement.set_shapes</span></code>, e.g. to reuse it for another measurement, no
+longer changes the <code class="docutils literal notranslate"><span class="pre">description.shapes</span></code> of datasets that have already been recorded. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8726">#8726</a>)</p></li>
+<li><p>Fixed two race conditions in <code class="docutils literal notranslate"><span class="pre">DataSet</span></code> subscribers. A result inserted while a subscriber’s
+callback was running could be held back until the next insert, and when a dataset was
+completed, its final callback could run concurrently with one already in progress on the
+subscriber thread, delivering results out of order. Subscriber callbacks now never overlap
+and always receive results in the order they were inserted. The length passed to a
+subscriber callback is now always the number of results in the dataset up to and including
+the ones passed along with it. Previously it could be off when results were inserted while
+the callback was being called. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8758">#8758</a>)</p></li>
+<li><p>Subscribing to a <code class="docutils literal notranslate"><span class="pre">DataSet</span></code> that is written in the background (<code class="docutils literal notranslate"><span class="pre">write_in_background=True</span></code>)
+now raises a <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>. This combination never worked: the background writer
+failed to insert the first results and the measurement then hung. <code class="docutils literal notranslate"><span class="pre">Measurement.run</span></code> raises
+the error before the run is created if subscribers are set up via <code class="docutils literal notranslate"><span class="pre">Measurement.add_subscriber</span></code>,
+the <code class="docutils literal notranslate"><span class="pre">subscription.default_subscribers</span></code> config option or <code class="docutils literal notranslate"><span class="pre">DataSaver.default_callback</span></code>. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8758">#8758</a>)</p></li>
+<li><p>The instrument loggers (<code class="docutils literal notranslate"><span class="pre">self.log</span></code> and <code class="docutils literal notranslate"><span class="pre">self.visa_log</span></code> of instruments, channels and other
+instrument modules) no longer log while the garbage collector closes an instrument that was not
+closed, since the garbage collector runs at an arbitrary point in time and on any thread, possibly
+in the middle of other logging, where logging is not safe with all log handlers.
+<code class="docutils literal notranslate"><span class="pre">IPInstrument</span></code> now logs through its instrument logger, so that this also applies to it. Its log
+records are therefore emitted by the <code class="docutils literal notranslate"><span class="pre">qcodes.instrument.instrument_base</span></code> logger with the name of
+the instrument, rather than by the <code class="docutils literal notranslate"><span class="pre">qcodes.instrument.ip</span></code> logger. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+<li><p>Instruments whose initialization fails are now closed right away, so that the resources they
+acquired before the failure, such as an open VISA connection, are freed immediately rather than
+when the instrument is garbage collected. Previously, retrying to create an instrument for a
+resource that can only be opened once could fail until the garbage collector had run.
+This also applies to instruments that cannot be registered, e.g. because their name is already in
+use, or that have abstract parameters, and to instruments whose <code class="docutils literal notranslate"><span class="pre">__init__</span></code> returns a value (which
+raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>).
+If closing the instrument fails too, this is added as a note to the error of the initialization.
+Instruments that fail before <code class="docutils literal notranslate"><span class="pre">Instrument.__init__</span></code> has completed, e.g. because a driver validates
+its arguments first, are not closed, since close methods rely on the name, parameters and logger
+that it sets up. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+<li><p>Instruments that have been closed are no longer closed a second time when they are garbage collected.
+Previously, the <code class="docutils literal notranslate"><span class="pre">close</span></code> method of a driver could run again at an arbitrary later point in time,
+possibly after the name or the resources of the instrument had been reused by a new instrument.
+Instruments that are garbage collected without having been closed are still closed, but
+instruments should always be closed explicitly, e.g. with <code class="docutils literal notranslate"><span class="pre">close</span></code> or <code class="docutils literal notranslate"><span class="pre">Instrument.close_all</span></code>. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Instrument.close</span></code> now does nothing if the instrument has already been closed; close methods of
+subclasses still run before they call it. Closing an <code class="docutils literal notranslate"><span class="pre">IPInstrument</span></code> a second time no longer raises
+an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, and closing it now also closes its socket if the socket cannot be shut down,
+e.g. because it is not connected. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">set</span></code> method of a <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> is now typed with the parameter’s data type, so that
+type checkers report <code class="docutils literal notranslate"><span class="pre">parameter.set(value)</span></code> calls with a value of the wrong type in the same
+way as they already did for <code class="docutils literal notranslate"><span class="pre">parameter(value)</span></code>. Previously <code class="docutils literal notranslate"><span class="pre">set</span></code> accepted any arguments. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8800">#8800</a>)</p></li>
+<li><p>When a <code class="docutils literal notranslate"><span class="pre">VisaInstrument</span></code> cannot connect because the VISA interface in its address is not
+configured (<code class="docutils literal notranslate"><span class="pre">VI_ERROR_INTF_NUM_NCONFIG</span></code>) or no instrument is found at its address
+(<code class="docutils literal notranslate"><span class="pre">VI_ERROR_RSRC_NFOUND</span></code>), the raised <code class="docutils literal notranslate"><span class="pre">VisaIOError</span></code> now has a note that names the likely
+cause on the PC, e.g. a GPIB board that is not configured in NI MAX or Keysight Connection Expert. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8809">#8809</a>)</p></li>
+<li><p>A parameter with a <code class="docutils literal notranslate"><span class="pre">val_mapping</span></code> and no <code class="docutils literal notranslate"><span class="pre">get_cmd</span></code> now returns <code class="docutils literal notranslate"><span class="pre">None</span></code> when read before its
+first set, instead of raising <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8824">#8824</a>)</p></li>
+<li><p>The Keysight B1500 example notebook called
+<code class="docutils literal notranslate"><span class="pre">b1500.run_iv_staircase_sweep.measurement_status()</span></code> in the phase compensation
+section. <code class="docutils literal notranslate"><span class="pre">IVSweepMeasurement</span></code> has no such method, so the cell raised
+<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>. The surrounding text asks for all channel outputs to be
+enabled before performing phase compensation, so the cell now calls
+<code class="docutils literal notranslate"><span class="pre">b1500.enable_channels()</span></code>. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8834">#8834</a>)</p></li>
+<li><p>The snapshot example notebook now checks that the snapshots it reads back from
+the datasets are present before using them. A run only has a snapshot if one was
+recorded, so both <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> and <code class="docutils literal notranslate"><span class="pre">snapshot_raw</span></code> are optional. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8834">#8834</a>)</p></li>
+<li><p>The Stanford SR86x buffered readout example notebook now packs the waveforms for
+<a class="reference internal" href="../drivers_api/Tektronix.html#qcodes.instrument_drivers.tektronix.TektronixAWG70000Base.makeSEQXFile" title="qcodes.instrument_drivers.tektronix.TektronixAWG70000Base.makeSEQXFile"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TektronixAWG70000Base.makeSEQXFile()</span></code></a> in lists rather than wrapping them in
+further numpy arrays, which is the shape the method documents. The two forms
+behave the same at runtime. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8834">#8834</a>)</p></li>
+<li><p>The live temperature plot helper in the two Lakeshore example notebooks keeps
+the appended y data in a local variable instead of reading it back with
+<code class="docutils literal notranslate"><span class="pre">Line2D.get_ydata</span></code>. The return of <code class="docutils literal notranslate"><span class="pre">get_ydata</span></code> is typed as <code class="docutils literal notranslate"><span class="pre">ArrayLike</span></code>,
+which is not necessarily sized, so taking its length was a type error. This also
+avoids reading the data back from the line on every iteration. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8834">#8834</a>)</p></li>
+<li><p>The offline plotting tutorial now checks the optional values it gets back from
+<a class="reference internal" href="../api/dataset/index.html#qcodes.dataset.plot_dataset" title="qcodes.dataset.plot_dataset"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_dataset()</span></code></a> before using them, and asks for the root figure when
+saving. <code class="docutils literal notranslate"><span class="pre">Axes.figure</span></code> may be a <code class="docutils literal notranslate"><span class="pre">SubFigure</span></code>, which has no <code class="docutils literal notranslate"><span class="pre">savefig</span></code>. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8834">#8834</a>)</p></li>
+<li><p>The return type of <code class="xref py py-func docutils literal notranslate"><span class="pre">parse_awg_file()</span></code> has been corrected. The waveform and
+marker entries were declared as lists of dicts, but the parser returns the arrays
+from inside those dicts, and the loop counts and sequencing values were declared
+as possibly <code class="docutils literal notranslate"><span class="pre">str</span></code> when they are always <code class="docutils literal notranslate"><span class="pre">int</span></code>. The type now matches the call
+signature of <a class="reference internal" href="../drivers_api/Tektronix.html#qcodes.instrument_drivers.tektronix.TektronixAWG5014.make_send_and_load_awg_file" title="qcodes.instrument_drivers.tektronix.TektronixAWG5014.make_send_and_load_awg_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TektronixAWG5014.make_send_and_load_awg_file()</span></code></a>, which the
+docstring already promised and which is how the function is meant to be used. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8836">#8836</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KeysightE4980AMeasurementPair</span></code> now declares a <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> for type
+checkers. The two measured values are exposed as attributes named after the
+<code class="docutils literal notranslate"><span class="pre">names</span></code> of the measurement function, for example <code class="docutils literal notranslate"><span class="pre">capacitance</span></code> for <code class="docutils literal notranslate"><span class="pre">CPD</span></code>
+and <code class="docutils literal notranslate"><span class="pre">inductance</span></code> for <code class="docutils literal notranslate"><span class="pre">LPD</span></code>, so which attributes exist is only known at
+runtime. The declaration lets this documented usage be written in typed code. It
+is not defined at runtime, so accessing an attribute that the current
+measurement function does not provide still raises the usual <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8836">#8836</a>)</p></li>
+<li><p>The path arguments of <code class="docutils literal notranslate"><span class="pre">connect_paths</span></code>, <code class="docutils literal notranslate"><span class="pre">disconnect_paths</span></code>, <code class="docutils literal notranslate"><span class="pre">are_closed</span></code>,
+<code class="docutils literal notranslate"><span class="pre">are_open</span></code> and <code class="docutils literal notranslate"><span class="pre">to_channel_list</span></code> on the Keysight 34980A switch matrix
+submodules are now typed as a <code class="docutils literal notranslate"><span class="pre">Collection</span></code> rather than a <code class="docutils literal notranslate"><span class="pre">list</span></code>, so a set or
+a tuple of paths is accepted as well. A <code class="docutils literal notranslate"><span class="pre">Collection</span></code> rather than an
+<code class="docutils literal notranslate"><span class="pre">Iterable</span></code> because these methods walk the paths twice, once to validate them
+and once to build the channel list, which a one shot iterator would not survive. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8836">#8836</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">connect_paths</span></code>, <code class="docutils literal notranslate"><span class="pre">disconnect_paths</span></code> and <code class="docutils literal notranslate"><span class="pre">to_channel_list</span></code> on the Keysight
+B220X switch matrix drivers now accept any iterable of paths rather than only a
+<code class="docutils literal notranslate"><span class="pre">Sequence</span></code>. They iterate the paths once and do not index them, so passing a
+set, as the example notebook does, is fine. Note that the order in which the
+paths appear in the channel list then follows the iteration order of the
+argument. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8836">#8836</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">IDN</span></code> parameter of instruments is now typed as returning a <code class="docutils literal notranslate"><span class="pre">dict</span></code> with
+<code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code> values, which is what <code class="docutils literal notranslate"><span class="pre">Instrument.get_idn</span></code> returns: fields that
+the instrument does not report are <code class="docutils literal notranslate"><span class="pre">None</span></code>. If the query fails, the model
+is set to the instrument name and the other fields are <code class="docutils literal notranslate"><span class="pre">None</span></code>. The
+AlazarTech digitizers and the Harvard DecaDAC, whose <code class="docutils literal notranslate"><span class="pre">get_idn</span></code>
+return integers for some or all fields, type <code class="docutils literal notranslate"><span class="pre">IDN</span></code> accordingly. The drivers
+that read the model or firmware from <code class="docutils literal notranslate"><span class="pre">IDN</span></code> now raise a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>
+naming the missing field if it is <code class="docutils literal notranslate"><span class="pre">None</span></code>, rather than failing later with a
+<code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. The exception is the firmware of the Keysight 344xxA digital
+multimeters, which is only used to detect the DIG option; if it is not
+reported, the option is only detected through <code class="docutils literal notranslate"><span class="pre">*OPT?</span></code>.
+<code class="docutils literal notranslate"><span class="pre">SweepFixedValues.__getitem__</span></code> is typed as accepting an <code class="docutils literal notranslate"><span class="pre">int</span></code> as well as a
+<code class="docutils literal notranslate"><span class="pre">slice</span></code>, which already worked at runtime, and the <code class="docutils literal notranslate"><span class="pre">multichan_paramclass</span></code>
+argument of <code class="docutils literal notranslate"><span class="pre">AutoLoadableChannelList</span></code> is typed as a subclass of
+<code class="docutils literal notranslate"><span class="pre">MultiChannelInstrumentParameter</span></code>, as its docstring already required. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8837">#8837</a>)</p></li>
+<li><p>The module level ports used by <code class="docutils literal notranslate"><span class="pre">qcodes.monitor</span></code> are now annotated as
+<code class="docutils literal notranslate"><span class="pre">int</span></code>. They are intended to be reassigned to select another port, which
+type checkers rejected since the type was inferred from the default value. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8837">#8837</a>)</p></li>
+<li><p>The annotation of <code class="docutils literal notranslate"><span class="pre">qcodes.utils.types.numpy_complex</span></code> now correctly
+describes its content as a tuple of numpy complex types. It was previously
+annotated as also containing the builtin <code class="docutils literal notranslate"><span class="pre">complex</span></code>, which via the implicit
+numeric tower made type checkers treat it as possibly containing <code class="docutils literal notranslate"><span class="pre">int</span></code> or
+<code class="docutils literal notranslate"><span class="pre">float</span></code> as well. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8838">#8838</a>)</p></li>
+<li><p>The type alias <code class="docutils literal notranslate"><span class="pre">VALUE</span></code> in <code class="docutils literal notranslate"><span class="pre">qcodes.dataset.sqlite.query_helpers</span></code> now includes
+the numpy integer, floating point and complex scalar types. These are already
+supported at runtime by <code class="docutils literal notranslate"><span class="pre">DataSet.add_results</span></code> and the other functions that
+store data in the database, so passing numpy scalars to them no longer produces a
+type checking error. Since <code class="docutils literal notranslate"><span class="pre">VALUE</span></code> is also used as the return type of methods
+such as <code class="docutils literal notranslate"><span class="pre">DataSet.get_metadata</span></code>, code that annotates the returned values may
+need to handle numpy scalar types too. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8838">#8838</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">snapshot_raw</span></code> is now part of <a class="reference internal" href="../api/dataset/index.html#qcodes.dataset.DataSetProtocol" title="qcodes.dataset.DataSetProtocol"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataSetProtocol</span></code></a> and is available on
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DataSetInMem</span></code> as well as on <code class="xref py py-class docutils literal notranslate"><span class="pre">DataSet</span></code>. It is documented as the
+way to get the snapshot of a run as a JSON string, and is used as such in the
+example notebooks, but it was only declared on one of the two dataset classes,
+so reading it from a dataset returned by a measurement did not type check. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8839">#8839</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">callback</span></code> argument of <code class="xref py py-meth docutils literal notranslate"><span class="pre">DataSet.subscribe()</span></code> is now typed as
+<code class="docutils literal notranslate"><span class="pre">Callable[...,</span> <span class="pre">None]</span></code>. The previous annotation described a callback taking
+exactly three arguments, which contradicted <code class="docutils literal notranslate"><span class="pre">callback_kwargs</span></code>: those are bound
+onto the callback with <code class="docutils literal notranslate"><span class="pre">functools.partial</span></code>, so a callback using them takes
+further arguments. <code class="docutils literal notranslate"><span class="pre">_Subscriber</span></code>, which <code class="docutils literal notranslate"><span class="pre">subscribe</span></code> forwards to, already
+typed it this way. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8839">#8839</a>)</p></li>
+<li><p>The type alias <code class="docutils literal notranslate"><span class="pre">ValuesType</span></code>, used by <code class="docutils literal notranslate"><span class="pre">DataSaver.add_result</span></code> and related
+methods, now also accepts a sequence of numpy arrays. This is what a
+<code class="docutils literal notranslate"><span class="pre">MultiParameter</span></code> measuring more than one array returns, so passing such a
+result to <code class="docutils literal notranslate"><span class="pre">DataSaver.add_result</span></code> no longer produces a type checking error.
+The behavior at runtime is unchanged since this was already supported. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8839">#8839</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_parameter_data</span></code> of <a class="reference internal" href="../api/dataset/index.html#qcodes.dataset.DataSetProtocol" title="qcodes.dataset.DataSetProtocol"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataSetProtocol</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">DataSet</span></code> and
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DataSetInMem</span></code> is now typed as accepting any <a class="reference internal" href="../api/parameters/index.html#qcodes.parameters.ParamSpecBase" title="qcodes.parameters.ParamSpecBase"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParamSpecBase</span></code></a>, not
+only a <a class="reference internal" href="../api/dataset/index.html#qcodes.dataset.ParamSpec" title="qcodes.dataset.ParamSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParamSpec</span></code></a>, alongside parameter names and QCoDeS parameters. Only
+the name of each parameter is used, so this already worked at runtime. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8839">#8839</a>)</p></li>
+<li><p>End measurement trace spans and restore the active tracing context when entering
+or leaving a measurement fails, including interruptions. Keep multi-dataset
+<code class="docutils literal notranslate"><span class="pre">dond</span></code> measurement spans as siblings without changing acquisition or cleanup
+order. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8851">#8851</a>)</p></li>
+</ul>
+</section>
+<section id="improved-drivers">
+<h2>Improved Drivers:<a class="headerlink" href="#improved-drivers" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>The Keithley 2450 source limit has the unit of the limited quantity: V for the current source, A for the voltage source. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8619">#8619</a>)</p></li>
+<li><p>The Rigol DS1074Z time axis is spaced by the waveform’s x increment; it was one increment too wide in total. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8621">#8621</a>)</p></li>
+<li><p>All queries of the Galil DMC-41x3 driver now retry the empty or bare <code class="docutils literal notranslate"><span class="pre">:</span></code> replies that gclib
+can return under rapid polling, instead of only <code class="docutils literal notranslate"><span class="pre">is_in_motion</span></code> and <code class="docutils literal notranslate"><span class="pre">absolute_position</span></code>.
+Each such reply is now also logged as a warning.
+Non-empty replies that cannot be parsed, such as an absolute position with fewer than three
+values, now raise immediately instead of being retried. <code class="docutils literal notranslate"><span class="pre">GalilDMC4133Motor.on_off_status</span></code> and
+<code class="docutils literal notranslate"><span class="pre">off_when_error_occurs</span></code> now parse the whole reply instead of only its first character.
+The Galil DMC-41x3 driver no longer appends a carriage return to the commands it sends, since
+gclib already terminates each command with one. Previously every command was followed by an
+extra empty command. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8677">#8677</a>)</p></li>
+<li><p>Setting <code class="docutils literal notranslate"><span class="pre">resolution</span></code> of the Keysight 344xxA DMMs to <code class="docutils literal notranslate"><span class="pre">&quot;MIN&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;MAX&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;DEF&quot;</span></code> raised a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> instead of sending the setting to the instrument. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8695">#8695</a>)</p></li>
+<li><p>The simulated Keysight E4980A, <code class="docutils literal notranslate"><span class="pre">Keysight_E4980A.yaml</span></code>, now also supports the frequency, the
+measurement function, the OPEN and SHORT correction states and measurement readings, so the
+example notebook can be run against it. The notebook explains how to do that. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8695">#8695</a>)</p></li>
+<li><p>The enum parameters of the <code class="docutils literal notranslate"><span class="pre">KeysightB1517A</span></code> and <code class="docutils literal notranslate"><span class="pre">KeysightB1520A</span></code> modules of the Keysight
+B1500, such as <code class="docutils literal notranslate"><span class="pre">sweep_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">measurement_mode</span></code> and <code class="docutils literal notranslate"><span class="pre">impedance_model</span></code>, are now annotated
+with their enum type, e.g. <code class="docutils literal notranslate"><span class="pre">Parameter[constants.SweepMode,</span> <span class="pre">Self]</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">KeysightB1517A.time_axis</span></code> as a numpy array. The parameters of the Keysight B220x and the
+<code class="docutils literal notranslate"><span class="pre">phase</span></code> of the <code class="docutils literal notranslate"><span class="pre">AgilentE8257D</span></code> and <code class="docutils literal notranslate"><span class="pre">AgilentE8267C</span></code> (<code class="docutils literal notranslate"><span class="pre">float</span></code>, in degrees) are annotated
+as well. The <code class="docutils literal notranslate"><span class="pre">post_sweep_voltage_val</span></code> argument of <code class="docutils literal notranslate"><span class="pre">KeysightB1517A.setup_staircase_sweep</span></code> is
+now typed as <code class="docutils literal notranslate"><span class="pre">constants.WM.Post</span></code>, the enum used by the B1517A sweep, instead of
+<code class="docutils literal notranslate"><span class="pre">constants.WMDCV.Post</span></code>, which belongs to the B1520A CV sweep. Both have the same values, so
+existing calls keep working.</p>
+<p>Parameters of the Keysight 344xxA DMMs and 33XXX waveform generators that can also be set to
+SCPI keywords such as <code class="docutils literal notranslate"><span class="pre">&quot;MIN&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;MAX&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;DEF&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;INF&quot;</span></code>, e.g.
+<code class="docutils literal notranslate"><span class="pre">Keysight344xxASample.timer</span></code>, are annotated as <code class="docutils literal notranslate"><span class="pre">Parameter[float</span> <span class="pre">|</span> <span class="pre">str,</span> <span class="pre">Self]</span></code>. Getting them
+always returns a number, but the cached value is the value that was set until the parameter is
+read again, as now explained in their docstrings. Type checkers therefore report arithmetic on
+the value, such as <code class="docutils literal notranslate"><span class="pre">dmm.sample.timer()</span> <span class="pre">+</span> <span class="pre">0.1</span></code>; convert it first, e.g.
+<code class="docutils literal notranslate"><span class="pre">float(dmm.sample.timer())</span> <span class="pre">+</span> <span class="pre">0.1</span></code>. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8695">#8695</a>)</p>
+</li>
+<li><p>The remaining parameters of the Stanford Research <code class="docutils literal notranslate"><span class="pre">SR560</span></code>, <code class="docutils literal notranslate"><span class="pre">SR830</span></code> and <code class="docutils literal notranslate"><span class="pre">SR86x</span></code> drivers
+are now annotated with the type of their value, e.g. <code class="docutils literal notranslate"><span class="pre">SR830.buffer_SR</span></code> is
+<code class="docutils literal notranslate"><span class="pre">Parameter[float</span> <span class="pre">|</span> <span class="pre">Literal[&quot;Trigger&quot;],</span> <span class="pre">Self]</span></code>. Fixed the following SR830 driver bugs found
+along the way:</p>
+<ul class="simple">
+<li><p>The time setpoints of the data buffer (<code class="docutils literal notranslate"><span class="pre">ch1_databuffer</span></code>, <code class="docutils literal notranslate"><span class="pre">ch2_databuffer</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sweep_setpoints</span></code>) are now spaced by the sample period, <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">buffer_SR</span></code>. Previously
+N points spanned <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">/</span> <span class="pre">buffer_SR</span></code>, so the spacing was too large by a factor <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">/</span> <span class="pre">(N</span> <span class="pre">-</span> <span class="pre">1)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sweep_setpoints</span></code> now keeps the unit and label of the sweep when the sample rate is
+switched back to <code class="docutils literal notranslate"><span class="pre">&quot;Trigger&quot;</span></code>, and shows <code class="docutils literal notranslate"><span class="pre">s</span></code> / <code class="docutils literal notranslate"><span class="pre">Time</span></code> while a constant sample rate is
+used. Set the unit and label of the sweep with <code class="docutils literal notranslate"><span class="pre">set_sweep_parameters</span></code> or, together with a
+custom <code class="docutils literal notranslate"><span class="pre">sweep_array</span></code>, with the new <code class="docutils literal notranslate"><span class="pre">sweep_setpoints.set_sweep_unit_and_label</span></code>.</p></li>
+<li><p>Creating an <code class="docutils literal notranslate"><span class="pre">SR830</span></code> no longer emits a <code class="docutils literal notranslate"><span class="pre">QCoDeSDeprecationWarning</span></code> about <code class="docutils literal notranslate"><span class="pre">ChannelBuffer</span></code>
+not forwarding its keyword arguments. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8696">#8696</a>)</p></li>
+</ul>
+</li>
+<li><p>The remaining parameters of the <code class="docutils literal notranslate"><span class="pre">YokogawaGS200</span></code> driver are now annotated with the type of
+their value, e.g. <code class="docutils literal notranslate"><span class="pre">Parameter[float,</span> <span class="pre">Self]</span></code>. <code class="docutils literal notranslate"><span class="pre">YokogawaGS200Program.count</span></code> is annotated as
+<code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">|</span> <span class="pre">Literal[&quot;MIN&quot;,</span> <span class="pre">&quot;MAX&quot;]</span></code>: it can be set to <code class="docutils literal notranslate"><span class="pre">&quot;MIN&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;MAX&quot;</span></code>, and getting it
+always returns an integer, but until it is read again the cached value is the keyword that was
+set. The status register parameters return the <code class="docutils literal notranslate"><span class="pre">StatusByte</span></code>, <code class="docutils literal notranslate"><span class="pre">StandardEventRegister</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ExtendedEventRegister</span></code> and <code class="docutils literal notranslate"><span class="pre">ConditionRegister</span></code> flags as before, and are now annotated as
+such.</p>
+<p>Fixed the following driver bugs found along the way:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">YokogawaGS200.ramp_voltage</span></code> and <code class="docutils literal notranslate"><span class="pre">ramp_current</span></code> raised a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when called with
+<code class="docutils literal notranslate"><span class="pre">ramp_mode=&quot;SOFTWARE&quot;</span></code>. They now perform the software ramp, and raise a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if
+<code class="docutils literal notranslate"><span class="pre">ramp_step</span></code> is 0, which would otherwise jump directly to the target.</p></li>
+<li><p>A software ramp of the <code class="docutils literal notranslate"><span class="pre">YokogawaGS200</span></code> to a target outside the output range of the present
+source range now raises before changing the output. Previously it stepped up to the limit of
+the range before raising. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8697">#8697</a>)</p></li>
+</ul>
+</li>
+<li><p>The <cite>Keithley_2600.yaml</cite> pyvisa-sim file now also defines the resources <cite>GPIB::3::INSTR</cite> and <cite>GPIB::4::INSTR</cite>,
+so that up to four simulated Keithley 2600 instruments with independent state can be used at the same time. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8756">#8756</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">SignalHoundUSBSA124B</span></code> driver now logs through its instrument logger, so that it does not log
+while the garbage collector closes it. Its log records are therefore emitted by the
+<code class="docutils literal notranslate"><span class="pre">qcodes.instrument.instrument_base</span></code> logger with the name of the instrument, rather than by the
+logger of the driver module. <code class="docutils literal notranslate"><span class="pre">SignalHoundUSBSA124B.check_for_error</span></code> is therefore no longer a
+static method, so it can no longer be called on the class without an instance. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+<li><p>Closing a <code class="docutils literal notranslate"><span class="pre">DynaCool</span></code>, <code class="docutils literal notranslate"><span class="pre">GalilMotionController</span></code>, <code class="docutils literal notranslate"><span class="pre">KeysightM960x</span></code>, <code class="docutils literal notranslate"><span class="pre">KeysightM9336A</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SignalHoundUSBSA124B</span></code> or MiniCircuits USB HID instrument that has already been closed no longer
+raises an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>. Closing them after their initialization failed before connecting no
+longer fails either. <code class="docutils literal notranslate"><span class="pre">KeysightM960x</span></code>, <code class="docutils literal notranslate"><span class="pre">KeysightM9336A</span></code> and <code class="docutils literal notranslate"><span class="pre">SignalHoundUSBSA124B</span></code> no longer try
+to close a session or device that failed to open, and <code class="docutils literal notranslate"><span class="pre">DynaCool</span></code> now closes its VISA connection also
+if telling the server that it closes the connection fails, e.g. because the VISA session has already
+been closed. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GalilMotionController</span></code> and the MiniCircuits USB HID drivers (<code class="docutils literal notranslate"><span class="pre">MiniCircuitsHIDMixin</span></code> subclasses)
+now fully close the instrument in <code class="docutils literal notranslate"><span class="pre">close</span></code>. Previously, they only closed the connection, so the
+instrument stayed registered and its name could not be reused until it was garbage collected. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+</ul>
+</section>
+<section id="new">
+<h2>New:<a class="headerlink" href="#new" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Snapshots can be stored losslessly using versioned, checksummed Zstandard
+level 1 compression by setting <code class="docutils literal notranslate"><span class="pre">dataset.snapshot_compression</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;zstd&quot;</span></code>.
+Compressed and uncompressed snapshots are always readable, and snapshot APIs and
+NetCDF exports return the complete JSON. Uncompressed snapshots, the default,
+can be read by all QCoDeS versions; compressed snapshots can only be read by
+QCoDeS 0.64.0 and later. No database upgrade is required. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8724">#8724</a>)</p></li>
+<li><p>Added the config option <code class="docutils literal notranslate"><span class="pre">qcodes.config.dataset.export_netcdf_snapshot_in_group</span></code>. When enabled, the snapshot of datasets
+exported to NetCDF is stored as a variable in the <code class="docutils literal notranslate"><span class="pre">qcodes_metadata</span></code> group, compressed with the same
+<code class="docutils literal notranslate"><span class="pre">qcodes.config.dataset.export_netcdf_compression_level</span></code> as the data, rather than as the
+<code class="docutils literal notranslate"><span class="pre">snapshot</span></code> attribute. The snapshot is then only read when needed, which reduces the time it takes to open
+files with large snapshots, and their size when compression is enabled.
+The <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> attribute then contains a pointer to that location. <code class="docutils literal notranslate"><span class="pre">load_from_netcdf</span></code> supports both layouts, and
+the new function <code class="docutils literal notranslate"><span class="pre">qcodes.dataset.snapshot_from_netcdf</span></code> can be used to read the snapshot from either layout
+without a QCoDeS database. The option is disabled by default since tools that read the <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> attribute directly
+must be updated to support the new layout. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8781">#8781</a>)</p></li>
+</ul>
+</section>
+<section id="under-the-hood">
+<h2>Under the hood:<a class="headerlink" href="#under-the-hood" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Tests are now distributed between pytest-xdist workers using <code class="docutils literal notranslate"><span class="pre">worksteal</span></code> rather than
+<code class="docutils literal notranslate"><span class="pre">loadfile</span></code>, so that a single slow test file no longer determines the duration of the
+test run. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8727">#8727</a>)</p></li>
+<li><p>The test suite runs faster, especially on Windows: test databases are now opened with SQLite’s
+<code class="docutils literal notranslate"><span class="pre">PRAGMA</span> <span class="pre">synchronous=OFF</span></code> so that commits are not flushed to disk. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8748">#8748</a>)</p></li>
+<li><p>All temporary files created by the test suite are now placed under pytest’s temporary directory
+root, so setting <code class="docutils literal notranslate"><span class="pre">PYTEST_DEBUG_TEMPROOT</span></code> (or <code class="docutils literal notranslate"><span class="pre">--basetemp</span></code>) relocates all of them. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8749">#8749</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VisaInstrument</span></code> no longer logs when the VISA handle of an instrument that was not closed is closed
+as the instrument is garbage collected, since logging from within the garbage collector or during
+interpreter shutdown is not safe with all log handlers. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8769">#8769</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">[source]</span></code> links in the API documentation now point to the source code on GitHub instead of
+to source pages rendered by <code class="docutils literal notranslate"><span class="pre">sphinx.ext.viewcode</span></code>. This makes the documentation build faster.
+Inherited members now also link to their definition in the base class. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8783">#8783</a>)</p></li>
+<li><p>Several example notebooks no longer rely on more than the types of the objects
+they use promise. They pass <code class="docutils literal notranslate"><span class="pre">squeeze=False</span></code> to <code class="docutils literal notranslate"><span class="pre">dond</span></code> before unpacking its
+result, check that a configuration is loaded before reading from it, narrow
+datasets and parameters to the classes that provide the API they use, match the
+signature of <code class="docutils literal notranslate"><span class="pre">set_raw</span></code> when overriding it, and use the enum keys of the
+Keysight B1500 module dictionaries. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8834">#8834</a>)</p></li>
+<li><p>Several tests now state the types they rely on: test inputs are declared with
+the types that the code under test expects, optional attributes are checked
+before they are read, casts that these annotations made redundant are removed,
+the Keysight 34465A tests mock <code class="docutils literal notranslate"><span class="pre">ask</span></code> with <code class="docutils literal notranslate"><span class="pre">patch.object</span></code> rather than
+assigning to the method, and the <code class="docutils literal notranslate"><span class="pre">exc_info</span></code> of a log record is checked for
+truthiness before it is indexed. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8835">#8835</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> that provides backwards-compatible access to the old flat
+parameter names on the Tektronix AWG5014 now names its parameter <code class="docutils literal notranslate"><span class="pre">key</span></code>,
+matching <code class="docutils literal notranslate"><span class="pre">DelegateAttributes.__getattr__</span></code> which it overrides and delegates to.
+Python only ever calls <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> positionally, so this has no effect at
+runtime. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8836">#8836</a>)</p></li>
+<li><p>The Alazar DLL wrapper no longer assumes that the callable handed to a ctypes
+<code class="docutils literal notranslate"><span class="pre">errcheck</span></code> has a <code class="docutils literal notranslate"><span class="pre">__name__</span></code>, which a plain <code class="docutils literal notranslate"><span class="pre">Callable</span></code> does not guarantee.
+The error message falls back to the repr of the callable instead. This only
+affects the text of an error that should not occur in practice. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8836">#8836</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy_ints</span></code> and <code class="docutils literal notranslate"><span class="pre">numpy_floats</span></code> in <code class="docutils literal notranslate"><span class="pre">qcodes.utils.types</span></code> are now annotated
+as tuples of <code class="docutils literal notranslate"><span class="pre">type[np.integer]</span></code> and <code class="docutils literal notranslate"><span class="pre">type[np.floating]</span></code> rather than of bare
+<code class="docutils literal notranslate"><span class="pre">type</span></code>. As a consequence <code class="docutils literal notranslate"><span class="pre">_adapt_float</span></code>, which is registered as a sqlite
+adapter for the numpy float types as well as for <code class="docutils literal notranslate"><span class="pre">float</span></code>, now declares that it
+accepts <code class="docutils literal notranslate"><span class="pre">np.floating</span></code> too. Its behaviour is unchanged. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8838">#8838</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">json_template_linear</span></code> and <code class="docutils literal notranslate"><span class="pre">json_template_heatmap</span></code> in
+<code class="docutils literal notranslate"><span class="pre">qcodes.dataset.json_exporter</span></code> are now annotated as <code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">Any]</span></code>. They
+are templates for a JSON document, so their values are deliberately
+heterogeneous, and without the annotation the inferred value type made indexing
+into them an error for callers filling the template in. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8839">#8839</a>)</p></li>
+<li><p>The private method <code class="docutils literal notranslate"><span class="pre">DataSet._finalize_res_dict_standalones</span></code> has been removed.
+It was no longer called anywhere since its only, already commented out, call was
+removed. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8839">#8839</a>)</p></li>
+<li><p>Pull requests that change <code class="docutils literal notranslate"><span class="pre">src/qcodes</span></code> can now be checked for their effect on public packages
+built on QCoDeS, such as Qcodes_contrib_drivers, Qcodes_loop and plottr. An experimental GitHub
+Agentic Workflow lets Copilot read the diff next to the source code of these packages, and comments
+on the pull request when it finds code there that would break or behave differently. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8850">#8850</a>)</p></li>
+<li><p>The downstream impact check now uses a fixed Copilot model, the one its replay tests used, instead
+of Copilot’s automatic choice. It also finds its own earlier comment on a pull request again, so that
+it can update that comment when a later version of the pull request no longer affects the downstream
+packages. (<a class="reference external" href="https://github.com/microsoft/Qcodes/pull/8853">#8853</a>)</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="0.63.0.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">QCoDeS 0.63.0 (2026-11-11)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Changelogs</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">QCoDeS [UNRELEASED DRAFT] (2026-12-11)</a><ul>
+<li><a class="reference internal" href="#breaking-changes">Breaking Changes:</a></li>
+<li><a class="reference internal" href="#improved">Improved:</a></li>
+<li><a class="reference internal" href="#improved-drivers">Improved Drivers:</a></li>
+<li><a class="reference internal" href="#new">New:</a></li>
+<li><a class="reference internal" href="#under-the-hood">Under the hood:</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=ef42b115"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    </body>
+</html>
