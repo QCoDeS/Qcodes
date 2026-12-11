@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import weakref
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
@@ -415,6 +416,77 @@ def _create_new_data_dict(
         return new_values, new_values.size
 
 
+# Without a shape, the cache stores each array as a view of the beginning of a
+# larger buffer allocated by ``_append_rows``, so that appending a result does not
+# copy all data collected before it. This maps the id of each such buffer to a
+# weak reference to the array last returned for it. Only that array is extended
+# in place; any other array, including another view of the same buffer, is
+# copied. An append takes the entry out of the dict while it writes, so the same
+# array is not extended in place by two threads. An entry is removed when its
+# buffer is garbage collected.
+_buffer_tails: dict[int, weakref.ref[npt.NDArray]] = {}
+
+
+def _append_rows(
+    existing_values: npt.NDArray, new_values: npt.NDArray
+) -> npt.NDArray | None:
+    """
+    Append ``new_values`` to ``existing_values`` along the first axis, with the
+    result of ``np.append``, but into spare rows behind ``existing_values`` if it
+    is the array this function returned last for a buffer. The cost of an append then does not
+    grow with the number of rows collected before it. A buffer without enough
+    spare rows is replaced by one with 1.5 times the rows required.
+
+    Returns None if ``np.append`` would change the dtype or the shape after the
+    first axis, if it would reject the cast of ``new_values`` to the dtype of
+    ``existing_values`` (timedelta64 appended to datetime64), or for arrays of
+    objects; these are left to ``np.append``.
+    ``new_values`` and arrays not allocated here are never written to.
+
+    Raises the ValueError of the assignment if ``new_values`` cannot be cast to
+    the dtype of ``existing_values``, as for bytes that are not ASCII appended to
+    an array of str. ``existing_values`` is unchanged then.
+    """
+    if (
+        existing_values.ndim == 0
+        or existing_values.dtype == object
+        or new_values.ndim != existing_values.ndim
+        or new_values.shape[1:] != existing_values.shape[1:]
+        or np.result_type(existing_values.dtype, new_values.dtype)
+        != existing_values.dtype
+        # the assignment below casts with the rule "unsafe", np.append with
+        # "same_kind"
+        or not np.can_cast(new_values.dtype, existing_values.dtype, casting="same_kind")
+    ):
+        return None
+    n_existing = existing_values.shape[0]
+    n_rows = n_existing + new_values.shape[0]
+    buffer = existing_values.base
+    # The entry is removed here and set again below, so that of two threads
+    # appending to the same array only one receives it and writes into the spare
+    # rows; the other copies.
+    tail = _buffer_tails.pop(id(buffer), None)
+    if not (
+        isinstance(buffer, np.ndarray)
+        and tail is not None
+        and tail() is existing_values
+        and buffer.shape[0] >= n_rows
+    ):
+        if tail is not None:
+            # the entry of another array, or of one without enough spare rows
+            _buffer_tails[id(buffer)] = tail
+        buffer = np.empty(
+            (n_rows + n_rows // 2, *existing_values.shape[1:]),
+            dtype=existing_values.dtype,
+        )
+        buffer[:n_existing] = existing_values
+        weakref.finalize(buffer, _buffer_tails.pop, id(buffer), None)
+    buffer[n_existing:n_rows] = new_values
+    appended = buffer[:n_rows]
+    _buffer_tails[id(buffer)] = weakref.ref(appended)
+    return appended
+
+
 def _insert_into_data_dict(
     existing_values: npt.NDArray,
     new_values: npt.NDArray,
@@ -425,6 +497,13 @@ def _insert_into_data_dict(
         return existing_values, write_status
 
     if shape is None or write_status is None:
+        try:
+            appended = _append_rows(existing_values, new_values)
+        except ValueError:
+            # np.append raises the same error, handled below
+            appended = None
+        if appended is not None:
+            return appended, None
         try:
             data = np.append(existing_values, new_values, axis=0)
         except ValueError:
