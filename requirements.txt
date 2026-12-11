@@ -451,7 +451,7 @@ types-requests==2.33.0.20261030
     # via qcodes (pyproject.toml)
 types-tabulate==0.10.0.20261006
     # via qcodes (pyproject.toml)
-types-tqdm==4.70.0.20261201
+types-tqdm==4.70.0.20261204
     # via qcodes (pyproject.toml)
 typing-extensions==4.16.0
     # via
