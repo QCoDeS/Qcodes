@@ -117,7 +117,7 @@ ipython==9.19.1
     #   ipykernel
     #   ipywidgets
     #   qcodes-loop
-ipython-pygments-lexers==1.1.1
+ipython-pygments-lexers==1.2.0
     # via ipython
 ipywidgets==8.1.9
     # via
