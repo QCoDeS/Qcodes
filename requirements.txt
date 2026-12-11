@@ -67,7 +67,7 @@ debugpy==1.8.22
     # via ipykernel
 defusedxml==0.7.1
     # via nbconvert
-docutils==0.21.2
+docutils==0.23.1
     # via
     #   nbsphinx
     #   sphinx
