@@ -485,7 +485,7 @@ versioningit==3.3.0
     #   broadbean
     #   qcodes
     #   qcodes-loop
-wcwidth==0.9.5
+wcwidth==0.9.6
     # via prompt-toolkit
 webencodings==0.5.1
     # via
