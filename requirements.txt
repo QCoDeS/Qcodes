@@ -98,7 +98,7 @@ hickle==5.0.4
     # via qcodes-loop
 hypothesis==6.170.28
     # via qcodes (pyproject.toml)
-idna==3.20
+idna==3.21
     # via requests
 imagesize==2.0.1
     # via
